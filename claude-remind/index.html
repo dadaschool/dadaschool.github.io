@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>클로드 실습 리마인드 매뉴얼</title>
+<meta name="description" content="클로드(Claude) 실습 매뉴얼 — 설치·기초 개념·스킬과 MCP, 문서 업무 자동화(1차), 클로드 디자인 수업자료(2차), 수업 자료 폴더 정리와 1분 설명 영상까지 담은 쪽별 연수자료.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">AI 업무 활용 연수 · 클로드 실습 리마인드</div>
+  <h1>클로드(Claude) 실습 매뉴얼</h1>
+  <p class="sub">실습 내용과 활용 분야 중심 &nbsp;|&nbsp; 박서현</p>
+  <div class="chips" aria-hidden="true">
+    <span style="--c:#1F3B57">채팅</span><span style="--c:#2E6F8E">스킬</span><span style="--c:#0F7C8A">MCP</span><span style="--c:#2E7D5B">코워크</span><span style="--c:#7A4E9E">클로드 디자인</span><span style="--c:#B5541F">클로드 코드</span>
+  </div>
+</header>
+
+<div class="howto">
+  <div><b>필요할 때 필요한 부분만</b>이 매뉴얼은 연수 <strong>일정과 상관없이</strong>, 필요할 때 필요한 부분만 펼쳐서 볼 수 있도록 만든 참고 자료입니다.</div>
+  <div><b>상자 읽는 법</b>번호가 붙은 <strong>실습 순서</strong>는 화면에서 실제로 클릭·입력할 일이고, 검은 제목 줄 상자(<strong>프롬프트</strong>)는 오른쪽 <strong>복사</strong> 버튼을 눌러 Claude Desktop 앱의 채팅창에 그대로 붙여넣으면 되는 문장입니다.</div>
+</div>
+
+<div class="note"><b>모든 과정은 Claude Desktop 앱 안에서 이루어지며, 터미널(명령 프롬프트)은 전혀 사용하지 않는 기초 버전입니다.</b> 3장의 스킬·한글 MCP 설치, A-1 한글 MCP 실습, B-4 시뮬레이터 실습, B-6 1분 설명 영상은 코드(Claude Code) 탭에서 Claude에게 맡겨 진행합니다. B-6은 Node.js·FFmpeg 설치가 필요합니다.</div>
+
+<!-- 목차 — 메뉴를 누르면 하위 문서가 펼쳐진다 (details/summary · 스크립트 없이도 동작). -->
+<div class="menubar">
+  <span>메뉴를 눌러 펼칩니다</span>
+  <button type="button" class="allbtn" id="allBtn">모두 펼치기</button>
+</div>
+<p class="legend">도구 구분: <span class="tt tt-chat">채팅</span><span class="tt tt-skill">스킬</span><span class="tt tt-mcp">MCP</span><span class="tt tt-cowork">코워크</span><span class="tt tt-design">디자인</span><span class="tt tt-code">코드</span><span class="tt tt-common">공통·참고</span></p>
+
+<nav class="menu" aria-label="목차">
+    <details class="mg" id="g-start" style="--c:#3C4043; --t:#ECEBE8" open>
+      <summary>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.2 4L16 12H5"/></svg></span>
+        <span class="mt"><b>시작하기</b><small>설치 · 기초 개념 · 스킬과 MCP</small></span>
+        <span class="cnt">3</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        <li style="--i:0"><a href="setup.html"><span class="no">1</span><span class="ti">Claude Desktop 설치 및 계정 설정</span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:1"><a href="concepts.html"><span class="no">2</span><span class="ti">Claude 기초 개념</span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:2"><a href="skills.html"><span class="no">3</span><span class="ti">Claude 스킬(Skill)·MCP 설치와 활용<span class="tts"><span class="tt tt-skill">스킬</span><span class="tt tt-mcp">MCP</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+      </ol>
+    </details>
+    <details class="mg" id="g-a" style="--c:#1A66D0; --t:#E7EFFC" open>
+      <summary>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+        <span class="mt"><b>PART A · 1차 연수</b><small>문서 업무 자동화 기초</small></span>
+        <span class="cnt">4</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        <li style="--i:0"><a href="a1.html"><span class="no w">A-1</span><span class="ti">한글(HWPX) 파일 만들기·읽기<span class="tts"><span class="tt tt-chat">채팅</span><span class="tt tt-skill">스킬</span><span class="tt tt-mcp">MCP</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:1"><a href="a2.html"><span class="no w">A-2</span><span class="ti">내 스타일대로 PPT 만들기<span class="tts"><span class="tt tt-chat">채팅</span><span class="tt tt-skill">스킬</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:2"><a href="a3.html"><span class="no w">A-3</span><span class="ti">Claude Desktop(코워크)으로 파일 정리하기<span class="tts"><span class="tt tt-cowork">코워크</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:3"><a href="a4.html"><span class="no w">A-4</span><span class="ti">수업 자료 폴더 정리하기<span class="tts"><span class="tt tt-cowork">코워크</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+      </ol>
+    </details>
+    <details class="mg" id="g-b" style="--c:#7A4E9E; --t:#F2ECF7" open>
+      <summary>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span>
+        <span class="mt"><b>PART B · 2차 연수</b><small>클로드 디자인으로 수업자료 만들기</small></span>
+        <span class="cnt">7</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        <li style="--i:0"><a href="b0.html"><span class="no w">B-0</span><span class="ti">클로드 디자인이란?<span class="tts"><span class="tt tt-design">디자인</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:1"><a href="b1.html"><span class="no w">B-1</span><span class="ti">활동지 만들기<span class="tts"><span class="tt tt-design">디자인</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:2"><a href="b2.html"><span class="no w">B-2</span><span class="ti">나만의 디자인 시스템 만들기<span class="tts"><span class="tt tt-design">디자인</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:3"><a href="b3.html"><span class="no w">B-3</span><span class="ti">디자인 시스템으로 PPT 만들기<span class="tts"><span class="tt tt-design">디자인</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:4"><a href="b4.html"><span class="no w">B-4</span><span class="ti">학습용 웹사이트·시뮬레이터 만들기<span class="tts"><span class="tt tt-design">디자인</span><span class="tt tt-code">코드</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:5"><a href="b5.html"><span class="no w">B-5</span><span class="ti">애니메이션 자료 만들기<span class="tts"><span class="tt tt-design">디자인</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:6"><a href="b6.html"><span class="no w">B-6</span><span class="ti">1분 설명 영상 만들기<span class="tts"><span class="tt tt-code">코드</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+      </ol>
+    </details>
+    <details class="mg" id="g-ref" style="--c:#5F6368; --t:#EEEFF1">
+      <summary>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>
+        <span class="mt"><b>공통 · 참고</b><small>생태계 · 도구 · 링크 · 주의사항 · FAQ · 프롬프트</small></span>
+        <span class="cnt">7</span>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        <li style="--i:0"><a href="ecosystem.html"><span class="no">C</span><span class="ti">디지털 생태계 구축<span class="tts"><span class="tt tt-common">공통</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:1"><a href="wintools.html"><span class="no">D</span><span class="ti">Windows 실무 도구 모음<span class="tts"><span class="tt tt-common">공통</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:2"><a href="links.html"><span class="no">E</span><span class="ti">참고 링크 모음<span class="tts"><span class="tt tt-common">참고</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:3"><a href="cautions.html"><span class="no">F</span><span class="ti">주의사항 총정리<span class="tts"><span class="tt tt-common">공통</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:4"><a href="faq.html"><span class="no">G</span><span class="ti">자주 묻는 질문(FAQ)<span class="tts"><span class="tt tt-common">공통</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:5"><a href="prompts.html"><span class="no">H</span><span class="ti">부록 · 프롬프트 전체 모음<span class="tts"><span class="tt tt-common">참고</span></span></span><span class="go" aria-hidden="true">→</span></a></li>
+        <li style="--i:6"><a href="captures.html"><span class="no dot"></span><span class="ti">캡처 올리기 (강사용)</span><span class="go" aria-hidden="true">→</span></a></li>
+      </ol>
+    </details>
+</nav>
+
+<footer>클로드(Claude) 실습 리마인드 매뉴얼 (1차+2차 통합판) · 참고 영상 정보는 2026-11-10 확인</footer>
+
+</div>
+
+<script>
+/* «모두 펼치기 / 모두 접기» — 없어도 메뉴는 그대로 동작한다 */
+(function () {
+  var btn = document.getElementById('allBtn');
+  var all = Array.prototype.slice.call(document.querySelectorAll('.menu details'));
+  function sync() { btn.textContent = all.every(function (d) { return d.open; }) ? '모두 접기' : '모두 펼치기'; }
+  btn.addEventListener('click', function () {
+    var open = !all.every(function (d) { return d.open; });
+    all.forEach(function (d) { d.open = open; });
+    sync();
+  });
+  all.forEach(function (d) { d.addEventListener('toggle', sync); });
+  sync();
+})();
+</script>
+</body>
+</html>

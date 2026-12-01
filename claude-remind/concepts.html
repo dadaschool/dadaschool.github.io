@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>2장 Claude 기초 개념 · 클로드 실습 리마인드</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="sitenav"><div class="inner"><a href="index.html">← 매뉴얼 목차</a></div></nav>
+<div class="wrap">
+
+<header>
+  <div class="kicker">2장 · 시작하기</div>
+  <h1>Claude 기초 개념</h1>
+  <p class="sub">실습에 들어가기 전에 알아 둘 용어와, 할 일에 맞는 도구를 고르는 기준입니다.</p>
+  <div class="meta">
+    <span class="badge">도구 · 공통</span>
+    <span class="badge learn">핵심 · «무엇을 만들고 싶은가»로 도구 고르기</span>
+  </div>
+</header>
+
+<p>Claude를 쓰다 보면 <b>채팅·코워크·코드, 스킬·커넥터·MCP·플러그인</b> 같은 낯선 용어를 계속 만나게 됩니다. 이 장에서 한 번에 정리해 두면 뒤의 실습이 훨씬 쉬워집니다. 필요한 소절만 골라 읽어도 됩니다.</p>
+<div class="chips">
+  <a href="#sec2-1">2-1 생성형 AI 비교</a>
+  <a href="#sec2-2">2-2 기본 용어</a>
+  <a href="#sec2-3">2-3 채팅·코워크·코드</a>
+  <a href="#sec2-4">2-4 스킬·커넥터·MCP·플러그인</a>
+  <a href="#sec2-5">2-5 상황별 선택 가이드</a>
+</div>
+
+<h2 id="sec2-1"><span class="num w">2-1</span><span>생성형 AI 도구 현황 비교</span></h2>
+<p>학교 현장에서는 Gemini(제미나이)와 Claude가 함께 쓰이는 경우가 많습니다. 두 도구의 특징을 알고 상황에 맞게 골라 쓰면 좋습니다.</p>
+<div class="tablewrap">
+<table>
+<tr><th style="width:18%">구분</th><th>장점</th><th>참고할 점</th></tr>
+<tr><td><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini(제미나이)</a></td><td>범용성이 좋고 사용이 친근함, 학교 단위 구독이 많아 접근성이 높음<br><b>가족 공유</b>: 개인 유료 요금제(Google AI Pro 등) 하나를 가족 최대 5명과 함께 쓸 수 있음 — <a href="https://one.google.com/" target="_blank" rel="noopener noreferrer">가족 공유</a></td><td>가끔 부정확한 정보를 제공할 수 있어 사실 확인이 필요함<br>가족 공유는 관리자가 만 18세 이상이고 가족이 같은 국가에 살아야 하며, <b>학교 계정이 아닌 개인 계정</b>만 초대됨. 일부 기능은 사용 한도를 가족이 나눠 씀</td></tr>
+<tr><td><a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a></td><td>내용 품질이 우수하고, 문서·이미지·코드 작업의 정확도가 높음</td><td>사용량(토큰)이 비교적 빨리 소진되는 편</td></tr>
+</table>
+</div>
+
+<h2 id="sec2-2"><span class="num w">2-2</span><span>먼저 알아둘 기본 용어</span></h2>
+<div class="tablewrap">
+<table>
+<tr><th style="width:18%">용어</th><th>뜻</th><th style="width:36%">이렇게 기억하세요</th></tr>
+<tr><td>프롬프트</td><td>AI에게 하는 요청 문장입니다.</td><td>대상·분량·형식을 구체적으로 적을수록 결과가 좋아집니다.</td></tr>
+<tr><td>모델</td><td>Claude의 '두뇌'입니다. 빠르고 가벼운 모델부터 깊이 생각하는 고성능 모델까지 여러 종류가 있습니다.</td><td>어려운 작업은 고성능 모델, 간단한 작업은 가벼운 모델을 고르면 사용량을 아낄 수 있습니다.</td></tr>
+<tr><td>토큰·컨텍스트</td><td>토큰은 AI가 글을 읽는 단위이자 사용량 계산 기준입니다. 컨텍스트는 한 대화에서 AI가 기억하며 참고하는 범위입니다.</td><td>대화가 길어질수록 사용량이 늘고 앞 내용을 놓칠 수 있으니, 주제가 바뀌면 새 채팅을 시작하세요.</td></tr>
+<tr><td>아티팩트(Artifact)</td><td>대화창 옆에 문서·웹페이지·간단한 프로그램 같은 결과물을 따로 보여주는 공간입니다.</td><td>결과물을 바로 확인하고 수정을 요청하거나 파일로 내려받을 수 있습니다.</td></tr>
+<tr><td>에이전트</td><td>스스로 계획을 세우고 파일·도구를 다루며 여러 단계의 일을 끝까지 수행하는 AI입니다.</td><td>다음 소절의 코워크와 코드가 에이전트 방식입니다.</td></tr>
+</table>
+</div>
+
+<h2 id="sec2-3"><span class="num w">2-3</span><span>Claude를 쓰는 세 가지 방식 — 채팅 · 코워크 · 코드</span></h2>
+<p>Claude Desktop 앱 하나에서 여러 방식으로 일을 시킬 수 있습니다. 가장 큰 차이는 <b>Claude가 대화만 하는지, 내 컴퓨터의 파일을 직접 다루는지</b>입니다.</p>
+
+<div class="migrate">
+  <div class="card">
+    <h4>채팅 (Chat)</h4>
+    <div class="analogy">질문에 답해주는 똑똑한 조수</div>
+    <ul>
+      <li>질문, 글쓰기·요약·번역, 아이디어 정리</li>
+      <li>파일·이미지를 첨부해 분석</li>
+      <li>스킬을 켜서 한글·PPT 같은 문서 생성</li>
+      <li>내가 주고받는 대화가 중심</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>코워크 (Cowork)</h4>
+    <div class="analogy">내 컴퓨터 폴더를 열어 일을 대신하는 동료</div>
+    <ul>
+      <li>여러 단계의 일을 스스로 계획하고 실행</li>
+      <li>허용한 폴더의 파일을 읽고 쓰며 정리·분석·자료 종합</li>
+      <li>터미널 없이 사용 (Claude Code와 같은 에이전트 방식)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>코드 (Code)</h4>
+    <div class="analogy">웹 도구·프로그램을 단계별로 만들어 주는 제작 도우미</div>
+    <ul>
+      <li>프로그램 코드를 읽고 수정하고 명령을 실행</li>
+      <li>터미널, VS Code 등 개발 도구, 데스크톱 앱, 웹에서 사용</li>
+      <li>원래 개발자용 도구이지만, 이 연수에서는 코딩을 몰라도 계획 → 단계별 제작으로 수업용 도구를 만드는 데 씀</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tablewrap">
+<table>
+<tr><th style="width:17%">비교 항목</th><th>채팅</th><th>코워크</th><th>코드</th></tr>
+<tr><td>일하는 방식</td><td>묻고 답하는 대화</td><td>목표를 주면 여러 단계를 스스로 진행</td><td>목표를 주면 코드를 스스로 작성·수정</td></tr>
+<tr><td>내 컴퓨터 파일</td><td>첨부한 파일만 봄</td><td>허용한 폴더를 직접 읽고 씀</td><td>작업 중인 프로젝트 폴더를 직접 읽고 씀</td></tr>
+<tr><td>결과물</td><td>대화 답변, 문서, 웹페이지 등</td><td>정리된 폴더, 문서, 보고서 등</td><td>실제로 동작하는 프로그램</td></tr>
+<tr><td>필요한 요금제</td><td>무료 포함 모든 요금제</td><td>유료(Pro 이상)</td><td>유료 요금제에서 주로 제공 (요금제 정책 확인)</td></tr>
+<tr><td>사용량</td><td>보통</td><td>여러 단계를 진행하므로 채팅보다 많이 소모</td><td>작업이 클수록 많이 소모</td></tr>
+<tr><td>이 연수에서</td><td>1~3장, A-1, A-2</td><td>A-3, A-4</td><td>3장 (스킬·한글 MCP 설치), A-1 (한글 MCP 활용), B-4 (시뮬레이터 만들기), B-6 (1분 설명 영상)</td></tr>
+</table>
+</div>
+
+<h3 id="sec2-3t">선생님에게는 이렇게 다릅니다 — 코워크와 코드</h3>
+<p>둘 다 Claude가 스스로 여러 단계를 진행한다는 점은 같고, <b>맡기는 일의 종류</b>가 다릅니다. "무엇을 만들고 싶은가"로 고르면 됩니다.</p>
+<div class="usecase"><b>코워크 = 사무 보조 선생님</b> — "이 폴더의 자료를 정리하고 보고서를 만들어 줘"처럼 <b>파일과 문서</b> 일을 맡깁니다. 코딩을 몰라도 되고 화면 클릭만으로 씁니다.</div>
+<div class="usecase"><b>코드 = 프로그램 제작 도우미</b> — "진자 운동 시뮬레이터를 만들어 줘"처럼 <b>눈에 보이는 웹 도구나 프로그램</b>을 단계별로 만들게 합니다.</div>
+
+<div class="tablewrap">
+<table>
+<tr><th style="width:36%">이런 일이라면</th><th style="width:14%">고를 것</th><th>예시</th></tr>
+<tr><td>흩어진 파일을 정리하고 싶다</td><td><b>코워크</b></td><td>다운로드·바탕화면 폴더를 주제별로 정리, 중복 파일 찾기 (<a href="a3.html">A-3</a>, <a href="a4.html">A-4</a>)</td></tr>
+<tr><td>여러 자료를 모아 문서를 만들고 싶다</td><td><b>코워크</b></td><td>수업 사진, 활동지, 설문 결과로 학기말 보고용 PPT 만들기</td></tr>
+<tr><td>수업에서 학생이 조작하는 도구가 필요하다</td><td><b>코드</b></td><td>슬라이더로 값을 바꾸는 과학·수학 시뮬레이터, 퀴즈 웹사이트 (<a href="b4.html">B-4</a>)</td></tr>
+<tr><td>막연한 아이디어를 계획부터 정리해 만들고 싶다</td><td><b>코드</b></td><td>brainstorm-and-plan으로 계획을 세우고 단계별로 제작 (<a href="skills.html#sec3-practice">3장 실습 A</a>)</td></tr>
+<tr><td>한 번 묻고 답을 받으면 끝나는 일</td><td><b>채팅</b></td><td>글 다듬기, 요약, 아이디어 얻기</td></tr>
+</table>
+</div>
+
+<h3>쓰는 방법의 차이</h3>
+<ul>
+<li><b>시작할 때:</b> 둘 다 작업할 <b>폴더를 먼저 고릅니다.</b> 코워크는 "이 폴더를 열어도 된다"고 허용하는 느낌이고, 코드는 "이 폴더에서 작업한다"고 정하는 느낌입니다.</li>
+<li><b>진행 방식:</b> 코워크는 목표를 말하면 알아서 끝까지 처리합니다. 코드는 계획을 세운 뒤 <b>한 단계씩 만들고 매번 결과를 보여 주며 확인받습니다.</b></li>
+<li><b>결과물:</b> 코워크는 정리된 폴더·문서·보고서가 남고, 코드는 더블클릭으로 열리는 HTML 파일 같은 <b>실제로 동작하는 결과물</b>이 남습니다.</li>
+</ul>
+
+<div class="warn">
+<b>⚠️ 둘 다 해당하는 주의</b><br>
+① <b>새 폴더에서 시작하세요.</b> 둘 다 열어 준 폴더의 파일을 실제로 읽고 바꿀 수 있습니다. 바탕화면이나 다운로드 전체를 열어 주지 말고 작업용 폴더를 따로 만드세요.<br>
+② <b>삭제는 사람이 직접 확인하세요.</b> "임의로 삭제하지 말고 '삭제 추천' 폴더로 옮겨 줘"처럼 지시하세요.<br>
+③ <b>개인정보가 든 자료는 지운 사본으로</b> 맡기세요. 학생 이름·연락처·성적은 그대로 넣지 않는 것이 안전합니다.
+</div>
+
+<div class="usecase"><b>클로드 디자인(Design)</b> — 활동지·포스터·웹페이지·프레젠테이션 같은 <b>눈에 보이는 결과물</b>을 만드는 데 특화된 모드입니다. 자세한 내용은 B-0에서 설명합니다.</div>
+<div class="note">
+AI 활용은 <b>채팅 → 자동화(스킬) → 에이전트(코워크·코드)</b> 순으로 발전합니다. 처음에는 채팅으로 충분하고, 반복 작업이 늘면 스킬, 파일 단위의 큰 작업은 코워크를 쓰면 됩니다.
+</div>
+<div class="warn">
+<b>⚠️ 코워크는 '실제로 행동'하는 도구입니다</b><br>
+코워크는 내가 허용한 폴더의 파일을 실제로 읽고 바꿀 수 있습니다. 폴더는 꼭 필요한 곳만 허용하고, 삭제 같은 중요한 작업은 허락을 묻도록 하세요(A-3 참고).
+</div>
+
+<p class="lead">공식 안내(영문): <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener noreferrer">코워크 시작하기</a> · <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">코드 데스크톱 앱</a></p>
+
+<h2 id="sec2-4"><span class="num w">2-4</span><span>Claude의 능력을 넓혀주는 4가지 — 스킬 · 커넥터 · MCP · 플러그인</span></h2>
+<p>이 넷은 서로 비슷해 보이지만 역할이 다릅니다. 핵심은 <b>스킬은 '어떻게 할지'를 알려주고, 커넥터·MCP는 '어디에 접근할지'를 열어주며, 플러그인은 그것들을 한 상자에 묶은 것</b>이라는 점입니다.</p>
+
+<div class="concept">
+  <div class="card">
+    <h4>스킬 (Skill)</h4>
+    <div class="analogy">업무 매뉴얼</div>
+    <ul>
+      <li>Claude에게 특정 작업의 방법과 형식을 알려주는 지침·자료 폴더</li>
+      <li>관련 작업을 요청하면 Claude가 필요한 스킬만 자동으로 불러와 적용</li>
+      <li>예: 워드(docx)·PPT(pptx)·PDF·한글(hwpx) 문서 만들기</li>
+      <li>설치와 활용은 3장에서 다룹니다</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>커넥터 (Connector)</h4>
+    <div class="analogy">외부 서비스로 통하는 문</div>
+    <ul>
+      <li>Claude가 구글 드라이브·Gmail·캘린더 같은 외부 서비스의 자료를 읽고 작업하도록 연결</li>
+      <li>설정의 Connectors 메뉴나 채팅창의 + 버튼에서 켜고 끔</li>
+      <li>연결할 때 해당 서비스에 로그인하고 권한을 허용해야 함</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>MCP</h4>
+    <div class="analogy">연결을 위한 공통 규격</div>
+    <ul>
+      <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol</a>의 약자로, AI가 외부 도구·데이터와 연결하는 방법을 정한 개방형 표준(Anthropic이 만듦)</li>
+      <li>커넥터는 이 MCP 방식으로 만들어진 연결입니다</li>
+      <li>서비스 회사가 MCP로 문을 만들어 두면 Claude가 그 문을 사용</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>플러그인 (Plugin)</h4>
+    <div class="analogy">직무별 도구 세트 상자</div>
+    <ul>
+      <li>스킬·커넥터·하위 에이전트(역할이 나뉜 보조 AI) 등을 하나로 묶은 설치 꾸러미</li>
+      <li>한 번 설치하면 특정 업무에 필요한 도구가 한꺼번에 갖춰짐</li>
+      <li>만든 세트를 다른 사람에게 나눠줄 때도 유용</li>
+    </ul>
+  </div>
+</div>
+
+<div class="nest">
+  <div class="nest-title">플러그인 (묶음 상자)</div>
+  <div class="in">
+    <span>스킬<small>어떻게 할지</small></span>
+    <span>커넥터 (MCP 방식)<small>어디에 접근할지</small></span>
+    <span>하위 에이전트 등<small>역할 분담</small></span>
+  </div>
+</div>
+
+<div class="warn">
+<b>⚠️ 커넥터를 켤 때 주의하세요</b><br>
+커넥터를 연결하면 Claude가 그 서비스의 자료를 <b>읽는 것은 물론 만들거나 수정·삭제할 수도</b> 있습니다. 믿을 수 있는 서비스만 연결하고, 권한 허용 화면을 꼼꼼히 확인하세요. 학생 개인정보가 들어 있는 드라이브·메일은 연결하지 않는 것이 안전합니다. 무료 계정은 직접 추가하는 커넥터가 1개로 제한되고, 학교 계정은 관리자 설정에 따라 제한될 수 있습니다.
+</div>
+
+<p class="lead">공식 안내(영문): <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener noreferrer">스킬 사용하기</a> · <a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" target="_blank" rel="noopener noreferrer">스킬 만들기·올리기</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener noreferrer">커넥터와 MCP</a></p>
+
+<h2 id="sec2-5"><span class="num w">2-5</span><span>상황별 선택 가이드</span></h2>
+<div class="tablewrap">
+<table>
+<tr><th style="width:42%">이럴 때</th><th style="width:22%">이것을 사용</th><th>이 매뉴얼에서는</th></tr>
+<tr><td>궁금한 것을 묻고, 글을 다듬고, 내용을 요약한다</td><td>채팅</td><td>전 과정</td></tr>
+<tr><td>한글·PPT·워드 문서를 정해진 양식대로 만든다</td><td>채팅 + 스킬</td><td>3장, A-1, A-2</td></tr>
+<tr><td>같은 지시를 매번 반복해서 설명한다</td><td>스킬 (직접 만들기)</td><td>3장 (skill-creator)</td></tr>
+<tr><td>내 컴퓨터의 폴더·파일을 정리하고 자료를 종합한다</td><td>코워크</td><td>A-3, A-4</td></tr>
+<tr><td>활동지·포스터·웹페이지·애니메이션을 만든다</td><td>클로드 디자인</td><td>PART B</td></tr>
+<tr><td>구글 드라이브·캘린더 등 외부 서비스와 연동한다</td><td>커넥터</td><td>2-4</td></tr>
+<tr><td>스킬·커넥터를 묶어 다른 선생님과 공유한다</td><td>플러그인</td><td>2-4</td></tr>
+<tr><td>막연한 아이디어를 계획으로 정리한다</td><td>스킬 (brainstorm-and-plan) + 코드</td><td>3장 (설치), B-4 (활용)</td></tr>
+<tr><td>한글(hwp) 파일을 읽고 요약하거나 양식 빈칸을 채운다</td><td>MCP (한글 MCP) + 코드</td><td>3장 (설치), A-1 (활용)</td></tr>
+<tr><td>계획에 따라 프로그램·시뮬레이터를 단계별로 만든다</td><td>코드</td><td>B-4 (코드로 시뮬레이터 만들기)</td></tr>
+<tr><td>장면표를 짜서 1분 설명 영상(MP4)을 만든다</td><td>코드 (+ HyperFrames)</td><td>B-6</td></tr>
+</table>
+</div>
+
+<div class="pager">
+  <a href="setup.html"><span class="k">← 이전</span>1장 · Claude Desktop 설치 및 계정 설정</a>
+  <a class="next" href="skills.html"><span class="k">다음 →</span>3장 · Claude 스킬(Skill)·MCP 설치와 활용</a>
+</div>
+
+</div>
+<script src="assets/copy.js"></script>
+</body>
+</html>

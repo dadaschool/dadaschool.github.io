@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>캡처 올리기 (강사용) · 클로드 실습 리마인드</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="sitenav"><div class="inner"><a href="index.html">← 매뉴얼 목차</a></div></nav>
+<div class="wrap">
+
+<header>
+  <div class="kicker">부록 · 강사용</div>
+  <h1>캡처 올리기</h1>
+  <p class="sub">앱 화면 캡처는 강사가 이 매뉴얼에서 직접 올립니다. 캡처 상자는 A-4·B-6 쪽에 있습니다. 연수생에게는 올린 그림만 보이고, «캡처 넣을 곳» 상자와 올리기 단추는 보이지 않습니다.</p>
+  <div class="meta">
+    <span class="badge">필요한 것 · GitHub 토큰 (처음 한 번)</span>
+    <span class="badge learn">반영 · 올리고 1~2분 뒤 모두에게</span>
+  </div>
+</header>
+
+<h2><span class="num">1</span> 어떻게 동작하나</h2>
+
+<div class="flow">
+  <div class="flowstep"><div class="t">① 편집 모드</div>주소 끝에 <code>?edit</code></div>
+  <div class="flowarrow">→</div>
+  <div class="flowstep"><div class="t">② 토큰</div>처음 한 번 붙여넣기</div>
+  <div class="flowarrow">→</div>
+  <div class="flowstep"><div class="t">③ 올리기</div>붙여넣고 빨간 상자·번호 표시</div>
+  <div class="flowarrow">→</div>
+  <div class="flowstep"><div class="t">④ 저장</div>그림이 저장소에 바로 커밋됨</div>
+  <div class="flowarrow">→</div>
+  <div class="flowstep"><div class="t">⑤ 반영</div>1~2분 뒤 모두에게 보임</div>
+</div>
+
+<p>따로 서버를 두지 않고, 그림과 그림 목록(<code>captures/captures.json</code>)을 이 연수자료가 들어 있는 GitHub 저장소에 직접 넣습니다. 그래서 <b>저장소에 쓸 권한이 있는 토큰을 가진 사람만</b> 올릴 수 있고, 나머지 사람은 올라간 그림만 봅니다.</p>
+
+<h2><span class="num">2</span> GitHub 토큰 만들기 (처음 한 번)</h2>
+
+<ol class="steps">
+  <li>github.com 에 로그인하고 오른쪽 위 프로필 사진 → <b>Settings</b> → 왼쪽 맨 아래 <b>Developer settings</b> 로 갑니다.</li>
+  <li><b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b> 을 누릅니다.</li>
+  <li>이름(예: <code>연수자료 캡처</code>)을 쓰고, 만료 기간을 고릅니다. 연수 기간에 맞춰 짧게 둘수록 안전합니다.</li>
+  <li><b>Resource owner</b> 는 <code>dadaschool</code> 를 고릅니다.</li>
+  <li><b>Repository access</b> 에서 <b>Only select repositories</b> 를 고르고 <code>geoje</code> 를 고릅니다. 메인 사이트로 옮긴 뒤에는 <code>dadaschool.github.io</code> 도 더합니다.</li>
+  <li><b>Permissions</b> 의 저장소 권한에서 <b>Contents</b> 를 <b>Read and write</b> 로 바꿉니다. 다른 권한은 건드리지 않습니다.</li>
+  <li><b>Generate token</b> 을 누르고, 나온 토큰을 바로 복사해 둡니다. 토큰은 이때 한 번만 보입니다.</li>
+</ol>
+<p style="font-size:14px; color:var(--muted)">화면 문구는 GitHub 화면을 따릅니다. 출처: GitHub Docs <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">Managing your personal access tokens</a></p>
+
+<h2><span class="num">3</span> 편집 모드 켜기</h2>
+
+<ol class="steps">
+  <li>아무 쪽이나 주소 끝에 <code>?edit</code> 를 붙여 엽니다. 아래 단추를 눌러도 됩니다.</li>
+  <li>화면 아래에 검은 막대가 나오면 토큰을 붙여넣고 <b>토큰 저장</b>을 누릅니다. <b>토큰 연결됨 ✓</b> 이 보이면 준비가 끝났습니다.</li>
+  <li>한 번 켜면 이 브라우저에서는 다른 쪽으로 옮겨도 편집 모드가 계속 켜져 있습니다. 끌 때는 막대의 <b>편집 끝내기</b>를 누릅니다.</li>
+</ol>
+<p><a class="btnlink" href="a4.html?edit"><b>이 브라우저에서 편집 모드 켜고 «A-4 수업 자료 폴더 정리하기»로 →</b></a></p>
+
+<h2><span class="num">4</span> 캡처 올리기</h2>
+
+<ol class="steps">
+  <li>편집 모드에서는 쪽마다 노란 «캡처 넣을 곳» 상자가 보입니다. 상자에 적힌 대로 화면을 캡처합니다.<br>
+      <span style="color:var(--muted); font-size:15px">윈도우 <kbd>⊞ Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> · 맥 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd></span></li>
+  <li>상자의 <b>캡처 올리기</b>를 누르고, 열린 창에서 <kbd>Ctrl</kbd>+<kbd>V</kbd>(맥 <kbd>⌘</kbd>+<kbd>V</kbd>)로 붙여넣습니다. 파일을 끌어다 놓거나 <b>파일 고르기</b>로 골라도 됩니다.</li>
+  <li><b>□ 빨간 상자</b>를 고른 채 그림 위를 끌면 빨간 상자가, <b>① 번호</b>를 고르고 누르면 ①②③ 번호가 찍힙니다. 잘못 그렸으면 <b>되돌리기</b>.</li>
+  <li><b>그림 아래 설명</b>을 확인합니다. 기본 문장이 들어 있으니 필요하면 고칩니다. 이 글은 그림을 못 보는 사람에게 읽어 주는 글로도 쓰입니다.</li>
+  <li><b>올리기</b>를 누릅니다. 내 화면에는 바로 그림이 나오고, 다른 사람에게는 1~2분 뒤에 보입니다.</li>
+</ol>
+<p>올린 그림은 상자의 <b>그림 바꾸기</b>로 바꾸거나 <b>그림 지우기</b>로 지웁니다. 그림은 너비 1600픽셀 이하로 줄여 저장합니다.</p>
+
+<h2><span class="num">5</span> 주의</h2>
+
+<div class="warn">
+  <b>공용 PC에서는 토큰을 넣지 않습니다.</b> 토큰은 이 브라우저에만 저장됩니다. 다 쓰면 <b>편집 끝내기</b>에서 토큰도 지웁니다.<br>
+  <b>토큰이 새어 나갔다면</b> GitHub의 Fine-grained tokens 화면에서 그 토큰을 바로 지웁니다(Delete).<br>
+  <b>캡처에 학생 이름·연락처, 다른 사람의 대화가 보이지 않게</b> 찍습니다. 빨간 상자는 가리는 도구가 아닙니다.<br>
+  <b>올릴 때마다 저장소에 커밋이 하나씩</b> 생깁니다(«claude-remind: 캡처 A4-1 올림»).<br>
+  <b>메인 사이트로 옮긴 뒤</b> 거기서 올리면 공개 저장소에 바로 들어가 곧바로 공개됩니다.
+</div>
+
+<div class="note"><b>반영이 안 될 때</b> — 점검 사이트는 Cloudflare 가 새 판을 만들어야 보입니다. 몇 분이 지나도 그대로면 Cloudflare 대시보드에서 빌드가 멈췄는지 봅니다. 올린 사람 화면에서 그림이 사라졌다면 새로고침 전에 반영이 끝나지 않은 것이니 잠시 뒤 다시 엽니다.</div>
+
+<h2><span class="num">6</span> 캡처 목록</h2>
+
+<p>모두 6개입니다. 올린 그림이 있으면 «상태»에 <span class="ok">올림 ✓</span> 이 보입니다. «쪽»을 누르면 그 캡처 상자로 갑니다(편집 모드에서 보임).</p>
+
+<div class="tablewrap">
+<table id="caplist">
+  <tr><th style="width:12%">번호</th><th style="width:22%">쪽</th><th>찍을 화면</th><th style="width:14%">상태</th></tr>
+  <tr data-id="A4-1"><td><b>A4-1</b></td><td><a href="a4.html#cap-A4-1">A-4</a><br><small>수업 자료 폴더 정리하기</small></td><td>메시지 상자에서 폴더를 연결하는 단추와, 연결된 자료정리 폴더.</td><td class="st">아직</td></tr>
+  <tr data-id="A4-2"><td><b>A4-2</b></td><td><a href="a4.html#cap-A4-2">A-4</a><br><small>수업 자료 폴더 정리하기</small></td><td>프롬프트 1에 대한 답 — 파일마다 옮길 폴더·새 이름·판단 근거를 적은 정리 계획 표.</td><td class="st">아직</td></tr>
+  <tr data-id="A4-3"><td><b>A4-3</b></td><td><a href="a4.html#cap-A4-3">A-4</a><br><small>수업 자료 폴더 정리하기</small></td><td>Manual 설정에서 파일을 옮기기 전에 허락을 구하는 화면.</td><td class="st">아직</td></tr>
+  <tr data-id="B6-1"><td><b>B6-1</b></td><td><a href="b6.html#cap-B6-1">B-6</a><br><small>1분 설명 영상 만들기</small></td><td>프롬프트 1에 대한 답 — Node.js·FFmpeg 점검 결과와 명령 실행 승인 단추.</td><td class="st">아직</td></tr>
+  <tr data-id="B6-2"><td><b>B6-2</b></td><td><a href="b6.html#cap-B6-2">B-6</a><br><small>1분 설명 영상 만들기</small></td><td>Plan 모드에서 받은 장면표 — 시간·화면·움직임·자막.</td><td class="st">아직</td></tr>
+  <tr data-id="B6-3"><td><b>B6-3</b></td><td><a href="b6.html#cap-B6-3">B-6</a><br><small>1분 설명 영상 만들기</small></td><td>대화창의 mp4 경로를 눌러 앱 안 창에서 완성 영상을 재생하는 모습.</td><td class="st">아직</td></tr>
+</table>
+</div>
+<p style="font-size:14px; color:var(--muted)">«쪽» 링크는 편집 모드에서 열어야 상자가 보입니다.</p>
+
+<div class="pager">
+  <a href="index.html"><span class="k">← 목차</span>매뉴얼 목차</a>
+</div>
+
+</div>
+<script src="assets/captures.js"></script>
+<script>
+/* 캡처 목록의 «상태» — captures/captures.json 을 읽어 표시한다 */
+fetch('captures/captures.json?v=' + Date.now(), { cache: 'no-store' })
+  .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  .then(function (m) {
+    document.querySelectorAll('#caplist tr[data-id]').forEach(function (tr) {
+      var e = m && m[tr.getAttribute('data-id')];
+      if (e) { var td = tr.querySelector('.st'); td.textContent = '올림 ✓'; td.className = 'st ok'; }
+    });
+  });
+</script>
+</body>
+</html>

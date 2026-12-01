@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A-2 내 스타일대로 PPT 만들기 · 클로드 실습 리마인드</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="sitenav"><div class="inner"><a href="index.html">← 매뉴얼 목차</a></div></nav>
+<div class="wrap">
+
+<header>
+  <div class="kicker">A-2 · PART A 문서 업무 자동화 기초</div>
+  <h1>내 스타일대로 PPT 만들기</h1>
+  <p class="sub">색상 코드와 저작권 안전 폰트를 직접 지정하고, 2장 초안으로 방향을 확인한 뒤 검수 체크리스트로 완성합니다.</p>
+  <div class="meta">
+    <span class="badge">도구 · 채팅 + 스킬</span>
+    <span class="badge learn">핵심 · 먼저 2장만, 검수 체크리스트로 확인</span>
+  </div>
+</header>
+
+<div class="scene">
+  <div class="t">과업</div>
+  <dl class="spec">
+    <dt>목표</dt><dd>내가 고른 디자인 스타일과 폰트로 PPT를 만든다</dd>
+    <dt>준비물</dt><dd>참고할 디자인(사이트·이미지·md 파일), 색상 코드(Windows 캡처 도구의 «색깔 따오기»), <a href="#seca2-font">저작권 안전 폰트</a></dd>
+    <dt>결과물</dt><dd>지정한 색상·폰트가 적용된 PPT</dd>
+    <dt>주의</dt><dd>한컴 기본 폰트·상업용 폰트는 무단으로 쓰지 않기 · 먼저 2장만 초안으로 받아 방향 확인</dd>
+  </dl>
+</div>
+<p>Claude는 슬라이드 내용의 품질은 우수하지만 기본 디자인은 다소 획일적입니다. 브랜드 디자인 스타일과 폰트를 직접 지정하면 훨씬 완성도 높은 PPT를 만들 수 있습니다.</p>
+<h2><span class="num">1</span><span>따라 하기</span></h2>
+<p class="steplabel">실습 순서</p>
+<ol class="steps">
+<li>참고하고 싶은 디자인 사이트에서 색상 코드와 레이아웃을 확인합니다. 색상 코드는 Windows 캡처 도구의 '색깔 따오기(스포이드)' 기능으로 쉽게 추출할 수 있습니다.</li>
+<li>저작권 안전 폰트를 명시적으로 지정합니다(아래 표 참고).</li>
+<li>먼저 2장만 초안으로 요청해 방향을 확인합니다.</li>
+<li>검수 체크리스트 프롬프트로 전체 슬라이드를 확인한 뒤 완성합니다.</li>
+</ol>
+<h2><span class="num">2</span><span>복사해서 바로 써보는 프롬프트</span></h2>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 1 · 서식 유지 요청</span><button type="button">복사</button></div>
+  <pre>첨부한 파일의 테마(색상·폰트·마스터·푸터)는 그대로 유지해줘. 단, 슬라이드 레이아웃은 텍스트 틀에 얽매이지 말고 내용 성격에 맞는 도식으로 구성해줘 — 순서/절차는 플로우, 비교는 표나 카드, 수치는 차트, 항목 나열은 아이콘 카드. 한 슬라이드에 주제는 하나씩만 넣어줘. 먼저 첫 2페이지만 샘플로 만들어서 보여줘.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 2 · 콘텐츠 원칙 + 검수 체크리스트</span><button type="button">복사</button></div>
+  <pre>슬라이드 1장 = 1개 메시지. 텍스트는 최소화하고, 가능하면 불릿 목록보다 차트·도식(diagram)을 우선 사용. 완성 전 슬라이드별로 다음을 확인 — 텍스트 잘림 여부 / 요소 겹침 여부 / 여백 부족 여부(안전 여백 0.5인치, 요소 간 0.2인치) / 색상·폰트 일관성(지정 팔레트 5색·폰트 3종 외 사용 여부) / 제목 글자 수 18자 이내 / 시각 요소 최소 1개 포함 여부.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 3 · 디자인 스타일 따오기</span><button type="button">복사</button></div>
+  <pre>업로드한 디자인 참고 이미지(또는 md 파일)의 색상 코드와 레이아웃 특징을 분석해서, 그 느낌으로 PPT용 디자인 시스템을 만들어줘.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 4 · 표·수치를 차트로 변환</span><button type="button">복사</button></div>
+  <pre>지금 슬라이드에 있는 표를 막대그래프로 바꿔줘. 제목·범례는 간결하게, 색상은 지정한 팔레트 안에서만 써줘.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 5 · 학부모 대상 보고용 PPT</span><button type="button">복사</button></div>
+  <pre>이번 학기 학급 운영 결과를 학부모총회에서 발표할 PPT로 만들어줘. 학급 목표, 주요 활동 사진 설명, 다음 학기 계획 순서로 4장 구성해줘.</pre>
+</div>
+
+<h2 id="seca2-font"><span class="num">3</span><span>저작권 안전 폰트</span></h2>
+<p>한컴 기본 폰트(굴림, 돋움체 등)와 상업용 폰트를 무단으로 사용하면 저작권 문제가 발생할 수 있으며, 적발 시 게시물당 최대 600만 원의 손해배상이 청구된 사례가 있습니다. 아래처럼 무료·상업적 이용이 가능한 폰트를 지정해 사용하세요.</p>
+<div class="tablewrap">
+<table>
+<tr><th>폰트명</th><th>제공처 / 특징</th></tr>
+<tr><td><a href="https://copyright.keris.or.kr/wft/fntDwnld" target="_blank" rel="noopener noreferrer">학교안심 폰트</a></td><td>한국교육학술정보원(KERIS) 제공, 교육용으로 안심하고 사용 가능</td></tr>
+<tr><td><a href="https://freesentation.blog/freesentation" target="_blank" rel="noopener noreferrer">프리젠테이션(Freesentation)</a></td><td>발표 자료에 특화된 무료 폰트</td></tr>
+<tr><td><a href="https://hangeul.naver.com/font" target="_blank" rel="noopener noreferrer">나눔고딕 / 나눔스퀘어</a></td><td>가장 널리 쓰이는 무료 한글 폰트</td></tr>
+<tr><td><a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener noreferrer">프리텐다드(Pretendard)</a></td><td>깔끔한 인상의 무료 폰트, 이 매뉴얼에도 사용</td></tr>
+<tr><td><a href="https://spoqa.github.io/spoqa-han-sans/" target="_blank" rel="noopener noreferrer">스포카 한 산스 Neo</a></td><td>모던한 느낌의 무료 폰트</td></tr>
+</table>
+</div>
+
+<h2><span class="num">4</span><span>활용 분야</span></h2>
+<div class="usecase"><b>현장체험학습·행사 계획 PPT</b> — 목적지, 일정, 준비물, 안전수칙을 한눈에 보이는 자료로 만들 수 있습니다.</div>
+<div class="usecase"><b>학부모총회·공개수업 자료</b> — 학급 운영 방침이나 수업 계획을 학부모에게 설명하는 자료를 빠르게 만들 수 있습니다.</div>
+<div class="usecase"><b>동아리·행사 모집 안내</b> — 눈에 띄는 디자인으로 학생들의 관심을 끄는 모집 포스터형 슬라이드를 만들 수 있습니다.</div>
+<div class="usecase"><b>수업용 개념 설명 슬라이드</b> — 표나 목록 대신 도식·차트로 바꿔 학생들이 이해하기 쉬운 형태로 재구성할 수 있습니다.</div>
+<div class="usecase"><b>회의·보고 자료</b> — 부장회의, 학년회의에서 쓰는 보고 자료를 간결하고 통일된 스타일로 만들 수 있습니다.</div>
+
+<h2><span class="num">5</span><span>PPT 안에서 바로 Claude 사용하기</span></h2>
+<p>PowerPoint의 '추가 기능'에서 Claude를 설치하면(유료 사용자 한정) PPT 안에서 실시간으로 Claude와 대화하며 슬라이드를 작성할 수 있습니다. Google Slides에서도 Gemini 연동으로 비슷한 기능을 사용할 수 있습니다.</p>
+
+<h2><span class="num">6</span><span>자주 발생하는 문제</span></h2>
+<div class="tablewrap">
+<table>
+<tr><th style="width:34%">증상</th><th>해결 방법</th></tr>
+<tr><td>텍스트가 슬라이드 밖으로 잘림</td><td>검수 체크리스트 프롬프트(프롬프트 2)로 다시 확인 요청</td></tr>
+<tr><td>폰트가 다른 컴퓨터에서 깨짐</td><td>저작권 안전 폰트 표의 폰트로 교체 지정</td></tr>
+<tr><td>색상이 지정한 팔레트를 벗어남</td><td>"지정한 색상 5개 안에서만 다시 만들어줘"라고 재요청</td></tr>
+</table>
+</div>
+
+<div class="pager">
+  <a href="a1.html"><span class="k">← 이전</span>A-1 · 한글(HWPX) 파일 만들기·읽기</a>
+  <a class="next" href="a3.html"><span class="k">다음 →</span>A-3 · Claude Desktop(코워크)으로 파일 정리하기</a>
+</div>
+
+</div>
+<script src="assets/copy.js"></script>
+</body>
+</html>

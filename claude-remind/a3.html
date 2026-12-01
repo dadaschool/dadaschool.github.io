@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A-3 Claude Desktop(코워크)으로 파일 정리하기 · 클로드 실습 리마인드</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="sitenav"><div class="inner"><a href="index.html">← 매뉴얼 목차</a></div></nav>
+<div class="wrap">
+
+<header>
+  <div class="kicker">A-3 · PART A 문서 업무 자동화 기초</div>
+  <h1>Claude Desktop(코워크)으로 파일 정리하기</h1>
+  <p class="sub">코워크에 내 컴퓨터 폴더 권한을 주고, 임의 삭제를 금지한 채 파일을 주제별로 정리합니다.</p>
+  <div class="meta">
+    <span class="badge">도구 · 코워크 (데스크톱 앱, 유료 요금제 Pro 이상)</span>
+    <span class="badge learn">핵심 · 임의 삭제 금지, 삭제 대상은 별도 폴더로</span>
+  </div>
+</header>
+
+<div class="scene">
+  <div class="t">과업</div>
+  <dl class="spec">
+    <dt>목표</dt><dd>뒤섞인 폴더의 파일을 주제별 폴더로 정리한다</dd>
+    <dt>준비물</dt><dd>1장에서 설치한 Claude Desktop 앱, 코워크를 쓸 수 있는 유료 요금제(Pro 이상) 계정, 정리할 폴더</dd>
+    <dt>결과물</dt><dd>주제별 폴더 · «중복» 폴더 · «삭제 추천» 폴더</dd>
+    <dt>주의</dt><dd>꼭 필요한 폴더만 허용(<a href="concepts.html#sec2-3t">2-3</a>) · 최종 삭제는 사람이 직접 확인</dd>
+  </dl>
+</div>
+<p>AI 활용은 채팅 → 자동화(스킬) → AI 에이전트 순으로 발전합니다. Claude Desktop 앱의 코워크(Cowork) 기능은 내 컴퓨터 폴더에 권한을 부여해, AI가 직접 파일을 정리하도록 하는 에이전트 단계의 활용입니다. 코워크는 <b>유료 요금제(Pro 이상)</b>에서 제공되므로 연수용 계정으로 사용할 수 있는지 미리 확인하세요.</p>
+<h2><span class="num">1</span><span>따라 하기</span></h2>
+<p class="steplabel">실습 순서 (모두 화면 클릭만으로 진행, 터미널 사용 안 함)</p>
+<ol class="steps">
+<li>1장에서 설치한 Claude Desktop 앱을 실행하고, 앱의 모드 선택에서 <b>코워크(Cowork)</b>를 고릅니다.</li>
+<li>정리하고 싶은 폴더(예: 다운로드 폴더, 바탕화면)를 채팅에서 알려주면, 화면에 권한 요청 창이 뜹니다. '허용'을 눌러 폴더 접근 권한을 부여합니다.</li>
+<li>아래 프롬프트처럼 '임의 삭제 금지'를 명시해 정리를 요청합니다.</li>
+<li>AI가 분류한 결과(주제별 폴더, 중복 폴더, 삭제 추천 폴더)를 사람이 직접 확인한 뒤 필요한 조치를 취합니다.</li>
+</ol>
+<h2><span class="num">2</span><span>복사해서 바로 써보는 프롬프트</span></h2>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 1 · 기본 폴더 정리</span><button type="button">복사</button></div>
+  <pre>파일들의 이름과 내부 내용을 읽어 어떤 프로젝트나 주제와 관련이 있는지 파악해 줘. 주제별로 폴더를 생성하고 알맞은 파일로 분류해 줘. 중복되는 파일은 '중복' 폴더로, 이제 필요 없는 것으로 생각되는 파일은 '삭제 추천' 폴더로 이동하고 파일을 절대 임의로 삭제하지는 마.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 2 · 수업 사진 정리</span><button type="button">복사</button></div>
+  <pre>이 폴더 안의 사진들을 촬영 날짜와 파일명을 참고해서 월별 하위 폴더로 정리해줘. 흐릿하거나 중복으로 보이는 사진은 삭제하지 말고 '확인필요' 폴더로 옮겨줘.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 3 · 자료 모아 보고용 PPT 만들기</span><button type="button">복사</button></div>
+  <pre>이 폴더에 있는 수업 사진, 활동지, 설문 결과를 모두 살펴보고, 이번 학기 수업 활동을 정리하는 보고용 PPT를 만들어줘.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 4 · 학기말 문서 정리</span><button type="button">복사</button></div>
+  <pre>이 폴더의 문서들을 파일 형식(hwpx, pptx, xlsx, pdf)과 주제(수업자료/행정공문/가정통신문)를 함께 고려해서 폴더 구조로 정리해줘. 정리 전 폴더 구조 계획을 먼저 보여주고, 내가 확인하면 실행해줘.</pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="label">프롬프트 5 · 중복 파일 찾기</span><button type="button">복사</button></div>
+  <pre>이 폴더에서 내용이 같거나 거의 비슷한 파일들을 찾아서 목록으로 보여줘. 어떤 파일을 남기고 어떤 파일을 '중복' 폴더로 옮기면 좋을지 제안해주고, 내가 승인하기 전에는 이동하지 마.</pre>
+</div>
+
+<div class="warn">
+<b>⚠️ 삭제 명령 주의</b><br>
+AI 에이전트가 삭제 명령을 그대로 실행해 버린 사례가 보고된 적이 있습니다. 삭제와 관련된 지시는 반드시 신중하게 검토하고, "임의 삭제 금지, 삭제 대상은 별도 폴더로 이동"처럼 명확하게 지시하세요. 최종 삭제는 사람이 직접 확인한 뒤 진행하는 것을 권장합니다.
+</div>
+
+<h2><span class="num">3</span><span>활용 분야</span></h2>
+<div class="usecase"><b>다운로드·바탕화면 자동 정리</b> — 뒤섞여 있는 파일들을 주제별로 자동 분류해 찾기 쉽게 만들 수 있습니다.</div>
+<div class="usecase"><b>수업 자료 아카이브</b> — 수업 사진, 활동지, 설문 결과를 한 폴더에 모아두면 학기말 보고 자료를 자동으로 만들 수 있습니다.</div>
+<div class="usecase"><b>중복 파일 정리</b> — 여러 번 저장하며 쌓인 중복 파일을 찾아 정리해 저장 공간을 확보할 수 있습니다.</div>
+<div class="usecase"><b>학기말 문서 일괄 정리</b> — 한 학기 동안 쌓인 공문, 계획서, 가정통신문을 형식과 주제별로 한 번에 정리할 수 있습니다.</div>
+<div class="usecase"><b>업무 인수인계 준비</b> — 담당 업무가 바뀔 때, 관련 파일을 주제별로 정리해 다음 담당자에게 전달하기 쉽게 만들 수 있습니다.</div>
+<div class="note"><b>더 해 보기</b> — 계획을 먼저 받고, 자료 목록표·정리 기록·정리 규칙까지 남기는 자세한 실습은 <a href="a4.html">A-4 수업 자료 폴더 정리하기</a>에서 이어집니다.</div>
+
+<div class="pager">
+  <a href="a2.html"><span class="k">← 이전</span>A-2 · 내 스타일대로 PPT 만들기</a>
+  <a class="next" href="a4.html"><span class="k">다음 →</span>A-4 · 수업 자료 폴더 정리하기</a>
+</div>
+
+</div>
+<script src="assets/copy.js"></script>
+</body>
+</html>
