@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>타자연습 — 교사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="config.js"></script>
+<script src="texts.js"></script>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#1d2330;--muted:#5d6678;--line:#dfe3ea;--brand:#2f6bff;--brand-soft:#e8efff;--ok:#14804a;--ok-soft:#e3f5ea;--bad:#c4321f;--bad-soft:#fdecea;--warn:#a15c00;--warn-soft:#fff4df;--exam:#7a3cd6;--exam-soft:#f1e9ff;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",system-ui,sans-serif;font-size:14px;line-height:1.55;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hidden,[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#b9c1cf}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.exam{background:var(--exam);border-color:var(--exam);color:#fff}
+.btn.danger{color:var(--bad);border-color:#f0c4bd}
+.btn.small{padding:3px 9px;font-size:12px}
+.msg{border-radius:8px;padding:9px 12px;margin:8px 0}
+.msg.err{background:var(--bad-soft);color:var(--bad)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.msg.info{background:var(--brand-soft);color:#1f4bb8}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;margin-right:auto}
+nav{display:flex;gap:4px;padding:10px 18px 0;max-width:1200px;margin:0 auto;flex-wrap:wrap}
+nav button{border:1px solid var(--line);border-bottom:none;background:#eef0f4;border-radius:10px 10px 0 0;padding:7px 15px;cursor:pointer;font-weight:700;color:var(--muted)}
+nav button[aria-selected="true"]{background:#fff;color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:0 18px 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+label.l{font-weight:700;color:var(--muted);font-size:13px}
+select,input[type=text],input[type=password],textarea{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{width:100%;font-family:var(--mono);min-height:180px}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:12px;background:#fafbfc;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+h2{font-size:16px;margin:18px 0 6px}
+h2:first-child{margin-top:0}
+.hint{color:var(--muted);font-size:13px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.card.exam{border-color:#dccbff;background:#fdfbff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer;background:#fff}
+.chips label.on{background:var(--exam-soft);border-color:#c8b1f5;color:#4b2390;font-weight:700}
+.pill{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;background:#eef0f4;color:var(--muted)}
+.pill.open{background:var(--ok-soft);color:var(--ok)}
+.pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;max-height:120px;overflow:auto;background:#f7f8fb;border-radius:6px;padding:6px 8px;margin:4px 0}
+#loginBox{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loginBox">
+  <h2>타자연습 — 교사 화면</h2>
+  <form id="loginForm"><div class="row"><input type="password" id="pass" placeholder="교사 비밀번호" style="flex:1" autocomplete="current-password"><button class="btn primary">들어가기</button></div></form>
+  <div id="loginMsg"></div>
+</div>
+
+<div id="app" class="hidden">
+<header><h1>⌨️ 타자연습 — 교사</h1><span class="hint" id="yearLabel"></span><a class="btn small" href="./" target="_blank">학생 화면</a><button class="btn small" id="logout">나가기</button></header>
+<div id="verWarn"></div>
+<nav>
+  <button data-tab="rank" aria-selected="true">순위</button>
+  <button data-tab="records" aria-selected="false">반별 기록</button>
+  <button data-tab="tests" aria-selected="false">타자검정</button>
+  <button data-tab="texts" aria-selected="false">지문</button>
+  <button data-tab="admin" aria-selected="false">정리</button>
+</nav>
+<main>
+  <section class="panel" id="tab-rank">
+    <div class="row"><label class="l">언어</label><select id="rankLang"><option value="ko">한글</option><option value="en">영어</option><option value="py">파이썬</option></select>
+      <button class="btn small" id="rankCsv">CSV 내려받기</button></div>
+    <p class="hint">장문연습(3분) 학년도 최고 점수 기준. 학생 화면에는 학년 상위 10위(반 + 성○○), 반 상위 10위(전체 이름), 내 학년 순위권(10단위)·반 등수만 보입니다. 교사 화면은 전체 이름과 전체 순위를 보여 줍니다.</p>
+    <div id="rankBody"></div>
+  </section>
+
+  <section class="panel hidden" id="tab-records">
+    <div class="row"><label class="l">반</label><select id="recClass"></select></div>
+    <div id="recBody"></div>
+    <div id="recStudent"></div>
+  </section>
+
+  <section class="panel hidden" id="tab-tests">
+    <div class="card exam">
+      <h2>새 타자검정 만들기</h2>
+      <p class="hint">3분 동안 치는 검정입니다. 학생은 1회만 볼 수 있고, 치는 동안 타수가 보이지 않으며, 결과는 끝난 뒤 본인과 교사만 봅니다 (순위에 들어가지 않음). 지문을 다 치면 처음부터 다시 나옵니다 — 3분에 다 칠 수 없을 만큼 길게 넣으세요.</p>
+      <div class="row"><label class="l">제목</label><input type="text" id="tTitle" placeholder="예: 1학기 한글 타자검정" style="flex:1;min-width:220px">
+        <label class="l">언어</label><select id="tLang"><option value="ko">한글</option><option value="en">영어</option><option value="py">파이썬</option></select>
+        <label class="l">지문 가져오기</label><select id="tFrom"></select></div>
+      <textarea id="tBody" placeholder="검정 지문 (여러 줄)"></textarea>
+      <div class="row"><button class="btn exam" id="tSave">검정 만들기</button><span id="tMsg"></span></div>
+    </div>
+    <div id="testList"></div>
+  </section>
+
+  <section class="panel hidden" id="tab-texts">
+    <div class="grid2">
+      <div class="card">
+        <h2>.txt 파일 올리기</h2>
+        <p class="hint">파일 하나 = 지문 하나, 파일 이름이 제목이 됩니다. 메모장에서 <b>UTF-8</b> 로 저장하세요 (한글이 깨지면 다른 이름으로 저장 → 인코딩 UTF-8).<br>
+        단어: 한 줄에 낱말 하나 · 단문: 한 줄에 문장 하나 · 장문: 여러 줄 글 (파이썬은 들여쓰기를 그대로 두세요)</p>
+        <div class="row"><label class="l">언어</label><select id="uLang"><option value="ko">한글</option><option value="en">영어</option><option value="py">파이썬</option></select>
+          <label class="l">유형</label><select id="uKind"><option value="word">단어</option><option value="short">단문</option><option value="long">장문</option></select></div>
+        <div class="row"><input type="file" id="uFiles" accept=".txt,text/plain" multiple></div>
+        <div id="uPreview"></div>
+      </div>
+      <div class="card">
+        <h2>직접 입력하기</h2>
+        <div class="row"><label class="l">언어</label><select id="dLang"><option value="ko">한글</option><option value="en">영어</option><option value="py">파이썬</option></select>
+          <label class="l">유형</label><select id="dKind"><option value="word">단어</option><option value="short">단문</option><option value="long">장문</option></select></div>
+        <div class="row"><input type="text" id="dTitle" placeholder="제목" style="flex:1"></div>
+        <textarea id="dBody" placeholder="여기에 붙여 넣거나 입력하세요"></textarea>
+        <div class="row"><button class="btn primary" id="dSave">저장</button><button class="btn hidden" id="dCancel">편집 취소</button><span id="dMsg"></span></div>
+      </div>
+    </div>
+    <h2>선생님이 올린 지문</h2>
+    <div id="srvTexts"></div>
+    <h2>기본 지문 <span class="hint">— 체크를 끄면 학생 화면에서 숨깁니다</span></h2>
+    <div id="builtinTexts"></div>
+    <div class="row"><button class="btn primary" id="saveHidden">숨김 설정 저장</button><span id="hidMsg"></span></div>
+  </section>
+
+  <section class="panel hidden" id="tab-admin">
+    <h2>학년도 정리</h2>
+    <p class="hint">순위는 학년도(3월 1일 ~ 다음 해 2월 말)마다 자동으로 새로 매기므로 기록을 지우지 않아도 됩니다. 개인정보를 정리하려면 아래에서 모든 타자 기록(연습·검정 결과)을 지웁니다. 지문과 검정은 남습니다. 학생 명단은 파이썬 연습장 교사 화면에서 관리합니다.</p>
+    <div class="row"><input type="text" id="wipeConfirm" placeholder="«기록 삭제» 라고 입력"><button class="btn danger" id="wipeBtn">모든 타자 기록 지우기</button><span id="wipeMsg"></span></div>
+  </section>
+</main>
+</div>
+
+<script>
+"use strict";
+const NEED_SERVER = 2026120501;
+const API = ((window.TYPING_CONFIG || {}).API_BASE || "").replace(/\/+$/, "");
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LANG = { ko: "한글", en: "영어", py: "파이썬" }, KIND = { word: "단어", short: "단문", long: "장문" };
+let token = sessionStorage.getItem("typing_teacher") || "";
+let ov = { classes: [], texts: [], hidden: [] };
+
+async function api(path, opts = {}) {
+  const headers = { "Content-Type": "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  const r = await fetch(API + path, { method: opts.method || "GET", headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  let d = {}; try { d = await r.json(); } catch {}
+  if (r.status === 401 && !path.endsWith("/login")) { sessionStorage.removeItem("typing_teacher"); location.reload(); }
+  if (!r.ok) throw new Error(d.error || `서버 오류 (${r.status})`);
+  return d;
+}
+const flash = (el, cls, text) => { $(el).innerHTML = `<span class="msg ${cls}" style="display:inline-block;margin:0">${esc(text)}</span>`; };
+const fmtDate = (ms) => ms ? new Date(ms).toLocaleString("ko-KR", { year: "2-digit", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+function download(name, rows) {
+  const csv = "﻿" + rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = name; a.click();
+}
+
+$("#loginForm").onsubmit = async (e) => {
+  e.preventDefault();
+  if (!API) return flash("#loginMsg", "err", "config.js 의 API_BASE 가 비어 있습니다.");
+  try { token = (await api("/api/teacher/login", { method: "POST", body: { password: $("#pass").value } })).token; sessionStorage.setItem("typing_teacher", token); enter(); }
+  catch (err) { flash("#loginMsg", "err", err.message); }
+};
+$("#logout").onclick = async () => { try { await api("/api/logout", { method: "POST" }); } catch {} sessionStorage.removeItem("typing_teacher"); location.reload(); };
+
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  for (const t of ["rank", "records", "tests", "texts", "admin"]) $("#tab-" + t).classList.toggle("hidden", t !== b.dataset.tab);
+  ({ rank: loadRank, records: loadRecords, tests: loadTests, texts: renderTexts })[b.dataset.tab]?.();
+}));
+
+async function loadOverview() {
+  ov = await api("/api/teacher/overview");
+  $("#yearLabel").textContent = ov.year;
+  if (ov.version < NEED_SERVER) $("#verWarn").innerHTML = `<div class="msg warn" style="margin:10px 18px">서버 코드가 예전 버전입니다 (${ov.version}). 설치 설명서 «서버 코드가 바뀌었을 때» 를 따라 새 코드를 올려 주세요.</div>`;
+  $("#recClass").innerHTML = ov.classes.map((c) => `<option value="${c.id}">${esc(c.name)} (${c.n}명)</option>`).join("");
+}
+async function enter() {
+  $("#loginBox").classList.add("hidden"); $("#app").classList.remove("hidden");
+  try { await loadOverview(); } catch (e) { $("#verWarn").innerHTML = `<div class="msg err" style="margin:10px 18px">${esc(e.message)}</div>`; }
+  loadRank(); fillTestFrom();
+}
+
+/* ---------- 순위 ---------- */
+let rankData = null;
+async function loadRank() {
+  $("#rankBody").innerHTML = `<p class="hint">불러오는 중…</p>`;
+  try {
+    rankData = await api("/api/teacher/ranking?lang=" + $("#rankLang").value);
+    const gs = Object.keys(rankData.grades).sort();
+    $("#rankBody").innerHTML = gs.length ? gs.map((g) => `<h2>${/^\d+$/.test(g) ? g + "학년" : esc(g)} (${rankData.grades[g].length}명)</h2>
+      <table><thead><tr><th class="num">순위</th><th>반</th><th>학번</th><th>이름</th><th class="num">점수</th><th class="num">타수</th><th class="num">정확도</th><th>기록한 때</th></tr></thead><tbody>${
+        rankData.grades[g].map((r) => `<tr><td class="num">${r.rank}</td><td>${esc(r.className)}</td><td>${esc(r.studentNo)}</td><td>${esc(r.name)}</td><td class="num">${r.score}</td><td class="num">${r.cpm}</td><td class="num">${r.acc}%</td><td>${fmtDate(r.at)}</td></tr>`).join("")
+      }</tbody></table>`).join("") : `<p class="hint">이번 학년도 ${LANG[rankData.lang]} 장문 기록이 없습니다.</p>`;
+  } catch (e) { $("#rankBody").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+$("#rankLang").onchange = loadRank;
+$("#rankCsv").onclick = () => {
+  if (!rankData) return;
+  const rows = [["학년", "순위", "반", "학번", "이름", "점수", "타수", "정확도", "기록한 때"]];
+  for (const [g, list] of Object.entries(rankData.grades)) for (const r of list) rows.push([g, r.rank, r.className, r.studentNo, r.name, r.score, r.cpm, r.acc, fmtDate(r.at)]);
+  download(`타자순위_${LANG[rankData.lang]}.csv`, rows);
+};
+
+/* ---------- 반별 기록 ---------- */
+async function loadRecords() {
+  const cid = $("#recClass").value;
+  $("#recStudent").innerHTML = "";
+  if (!cid) { $("#recBody").innerHTML = `<p class="hint">반이 없습니다. 파이썬 연습장 교사 화면에서 명단을 올려 주세요.</p>`; return; }
+  $("#recBody").innerHTML = `<p class="hint">불러오는 중…</p>`;
+  try {
+    const d = await api("/api/teacher/records?classId=" + cid);
+    const get = (sid, l, k) => d.agg.find((a) => a.student_id === sid && a.lang === l && a.kind === k);
+    $("#recBody").innerHTML = `<p class="hint">${esc(d.year)} · 장문 칸은 «최고 점수 (횟수)», 단어·단문 칸은 연습 횟수</p>
+      <table><thead><tr><th>학번</th><th>이름</th>${["ko", "en", "py"].map((l) => `<th class="num">${LANG[l]} 장문</th><th class="num">${LANG[l]} 단어·단문</th>`).join("")}<th></th></tr></thead><tbody>${
+      d.students.map((s) => `<tr><td>${esc(s.student_no)}</td><td>${esc(s.name)}</td>${["ko", "en", "py"].map((l) => {
+        const lg = get(s.id, l, "long"); const n = (get(s.id, l, "word")?.n || 0) + (get(s.id, l, "short")?.n || 0);
+        return `<td class="num">${lg ? `${lg.best} (${lg.n})` : "-"}</td><td class="num">${n || "-"}</td>`;
+      }).join("")}<td><button class="btn small" data-sid="${s.id}" data-name="${esc(s.name)}">자세히</button></td></tr>`).join("")
+    }</tbody></table>`;
+    $("#recBody").querySelectorAll("[data-sid]").forEach((b) => (b.onclick = () => loadStudent(+b.dataset.sid, b.dataset.name)));
+  } catch (e) { $("#recBody").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+$("#recClass").onchange = loadRecords;
+async function loadStudent(sid, name) {
+  const el = $("#recStudent");
+  el.innerHTML = `<p class="hint">불러오는 중…</p>`;
+  const d = await api("/api/teacher/records/student?id=" + sid);
+  el.innerHTML = `<div class="card"><h2>${esc(name)} — 최근 기록 ${d.records.length}개</h2>
+    <p class="hint">의심스러운 기록(예: 다른 사람이 대신 친 기록)은 골라서 지울 수 있습니다. 장문 기록을 지우면 순위에서도 빠집니다.</p>
+    <table><thead><tr><th></th><th>때</th><th>언어</th><th>유형</th><th class="num">타수</th><th class="num">정확도</th><th class="num">점수</th><th class="num">걸린 시간</th></tr></thead><tbody>${
+    d.records.map((r) => `<tr><td><input type="checkbox" value="${r.id}"></td><td>${fmtDate(r.created_at)}</td><td>${LANG[r.lang]}</td><td>${KIND[r.kind]}</td><td class="num">${r.cpm}</td><td class="num">${r.acc}%</td><td class="num">${r.kind === "long" ? r.score : "-"}</td><td class="num">${Math.round(r.ms / 1000)}초</td></tr>`).join("")
+    }</tbody></table><div class="row"><button class="btn danger" id="delRec">고른 기록 지우기</button></div></div>`;
+  $("#delRec").onclick = async () => {
+    const ids = [...el.querySelectorAll("input:checked")].map((c) => +c.value);
+    if (!ids.length || !confirm(`${ids.length}개 기록을 지울까요?`)) return;
+    await api("/api/teacher/records/delete", { method: "POST", body: { ids } });
+    loadRecords(); loadStudent(sid, name);
+  };
+}
+
+/* ---------- 타자검정 ---------- */
+function textPool() { return window.TYPING_TEXTS.concat(ov.texts.map((t) => ({ ...t, id: String(t.id) }))); }
+function fillTestFrom() {
+  const l = $("#tLang").value;
+  $("#tFrom").innerHTML = `<option value="">(직접 입력)</option>` + textPool().filter((t) => t.lang === l && t.kind === "long").map((t) => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join("");
+}
+$("#tLang").onchange = fillTestFrom;
+$("#tFrom").onchange = () => {
+  const t = textPool().find((x) => x.id === $("#tFrom").value);
+  if (t) { $("#tBody").value = t.body.replace(/^\n+|\n+$/g, ""); if (!$("#tTitle").value) $("#tTitle").value = "타자검정 — " + t.title; }
+};
+$("#tSave").onclick = async () => {
+  try {
+    await api("/api/teacher/tests", { method: "POST", body: { title: $("#tTitle").value, lang: $("#tLang").value, body: $("#tBody").value } });
+    $("#tTitle").value = ""; $("#tBody").value = ""; $("#tFrom").value = "";
+    flash("#tMsg", "ok", "만들었습니다. 아래에서 반을 골라 여세요."); loadTests();
+  } catch (e) { flash("#tMsg", "err", e.message); }
+};
+let testsData = { tests: [], opens: [] };
+async function loadTests() {
+  const el = $("#testList");
+  try { testsData = await api("/api/teacher/tests"); } catch (e) { el.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; return; }
+  if (!testsData.tests.length) { el.innerHTML = `<p class="hint">만든 검정이 없습니다.</p>`; return; }
+  el.innerHTML = testsData.tests.map((t) => {
+    const op = (cid) => testsData.opens.find((o) => o.test_id === t.id && o.class_id === cid);
+    const openNames = ov.classes.filter((c) => op(c.id)?.open).map((c) => c.name);
+    return `<div class="card" data-test="${t.id}">
+      <div class="row"><b style="font-size:15px">${esc(t.title)}</b><span class="pill">${LANG[t.lang]} · ${t.duration_sec / 60}분</span>
+        <span class="pill ${openNames.length ? "open" : ""}">${openNames.length ? "열림: " + esc(openNames.join(", ")) : "닫힘"}</span><span class="hint">제출 ${t.done}명 · ${fmtDate(t.created_at)}</span>
+        <button class="btn small danger" data-del style="margin-left:auto">검정 삭제</button></div>
+      <details><summary class="hint">지문 보기</summary><div class="pre">${esc(t.body)}</div></details>
+      <div class="row"><span class="l">반 고르기</span><div class="chips">${ov.classes.map((c) => `<label class="${op(c.id)?.open ? "on" : ""}"><input type="checkbox" value="${c.id}" hidden>${esc(c.name)}${op(c.id)?.open ? " ●" : ""}</label>`).join("")}</div></div>
+      <div class="row"><button class="btn exam small" data-open="1">고른 반 열기</button><button class="btn small" data-open="0">고른 반 닫기</button>
+        <span class="l" style="margin-left:12px">결과</span><select data-cls><option value="">반 선택</option>${ov.classes.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></div>
+      <div data-res></div></div>`;
+  }).join("");
+  el.querySelectorAll(".chips label").forEach((lb) => lb.addEventListener("click", (e) => {
+    e.preventDefault(); const cb = lb.querySelector("input"); cb.checked = !cb.checked; lb.style.outline = cb.checked ? "2px solid var(--exam)" : "";
+  }));
+  el.querySelectorAll("[data-test]").forEach((card) => {
+    const id = +card.dataset.test;
+    card.querySelector("[data-del]").onclick = async () => {
+      if (!confirm("이 검정과 모든 결과를 지울까요?")) return;
+      await api(`/api/teacher/tests/${id}`, { method: "DELETE" }); loadTests();
+    };
+    card.querySelectorAll("[data-open]").forEach((b) => (b.onclick = async () => {
+      const classIds = [...card.querySelectorAll(".chips input:checked")].map((c) => +c.value);
+      if (!classIds.length) return alert("반을 먼저 고르세요 (반 이름을 누르면 골라집니다).");
+      try { await api(`/api/teacher/tests/${id}/open`, { method: "POST", body: { classIds, open: b.dataset.open === "1" } }); loadTests(); }
+      catch (e) { alert(e.message); }
+    }));
+    card.querySelector("[data-cls]").onchange = (e) => loadResults(card, id, e.target.value);
+  });
+}
+async function loadResults(card, id, cid) {
+  const el = card.querySelector("[data-res]");
+  if (!cid) { el.innerHTML = ""; return; }
+  const d = await api(`/api/teacher/tests/${id}/results?classId=${cid}`);
+  const now = Date.now();
+  const state = (r) => !r.started_at ? "미응시" : r.finished_at ? "제출" : now < r.started_at + 240000 ? "응시 중" : "미제출(시간 초과)";
+  const t = testsData.tests.find((x) => x.id === id);
+  const cname = ov.classes.find((c) => c.id === +cid)?.name || "";
+  el.innerHTML = `<table><thead><tr><th></th><th>학번</th><th>이름</th><th>상태</th><th class="num">타수</th><th class="num">정확도</th><th class="num">점수</th><th class="num">다른 창 이동</th><th>제출한 때</th></tr></thead><tbody>${
+    d.results.map((r) => `<tr><td><input type="checkbox" value="${r.student_id}"></td><td>${esc(r.student_no)}</td><td>${esc(r.name)}</td><td>${state(r)}</td>
+      <td class="num">${r.finished_at ? r.cpm : ""}</td><td class="num">${r.finished_at ? r.acc + "%" : ""}</td><td class="num">${r.finished_at ? r.score : ""}</td><td class="num">${r.started_at ? r.blur_count : ""}</td><td>${fmtDate(r.finished_at)}</td></tr>`).join("")
+  }</tbody></table><p class="hint">«다른 창 이동» 은 알림 등으로도 늘 수 있는 참고용 값입니다. 다시 보게 할 학생을 체크하고 «응시 기록 지우기» 를 누르면 그 학생은 처음부터 다시 볼 수 있습니다.</p>
+  <div class="row"><button class="btn small" data-csv>CSV 내려받기</button><button class="btn small danger" data-reset>고른 학생 응시 기록 지우기</button></div>`;
+  el.querySelector("[data-csv]").onclick = () => download(`${t.title}_${cname}.csv`, [["학번", "이름", "상태", "타수", "정확도", "점수", "다른 창 이동", "제출한 때"]].concat(
+    d.results.map((r) => [r.student_no, r.name, state(r), r.finished_at ? r.cpm : "", r.finished_at ? r.acc : "", r.finished_at ? r.score : "", r.started_at ? r.blur_count : "", fmtDate(r.finished_at)])));
+  el.querySelector("[data-reset]").onclick = async () => {
+    const studentIds = [...el.querySelectorAll("tbody input:checked")].map((c) => +c.value);
+    if (!studentIds.length || !confirm(`${studentIds.length}명의 응시 기록을 지울까요? 결과도 함께 지워집니다.`)) return;
+    await api(`/api/teacher/tests/${id}/reset`, { method: "POST", body: { studentIds } });
+    loadResults(card, id, cid);
+  };
+}
+
+/* ---------- 지문 ---------- */
+let editId = null;
+function renderTexts() {
+  const st = ov.texts;
+  $("#srvTexts").innerHTML = st.length ? `<table><thead><tr><th>언어</th><th>유형</th><th>제목</th><th>내용</th><th>올린 때</th><th></th></tr></thead><tbody>${
+    st.map((t) => `<tr><td>${LANG[t.lang]}</td><td>${KIND[t.kind]}</td><td>${esc(t.title)}</td><td><div class="pre">${esc(t.body.slice(0, 400))}${t.body.length > 400 ? "…" : ""}</div></td><td>${fmtDate(t.created_at)}</td>
+      <td><button class="btn small" data-edit="${t.id}">고치기</button> <button class="btn small danger" data-del="${t.id}">삭제</button></td></tr>`).join("")
+  }</tbody></table>` : `<p class="hint">아직 올린 지문이 없습니다.</p>`;
+  $("#srvTexts").querySelectorAll("[data-del]").forEach((b) => (b.onclick = async () => {
+    if (!confirm("이 지문을 지울까요?")) return;
+    await api("/api/teacher/texts/" + b.dataset.del, { method: "DELETE" }); await loadOverview(); renderTexts(); fillTestFrom();
+  }));
+  $("#srvTexts").querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => {
+    const t = st.find((x) => x.id === +b.dataset.edit);
+    editId = t.id; $("#dLang").value = t.lang; $("#dKind").value = t.kind; $("#dTitle").value = t.title; $("#dBody").value = t.body;
+    $("#dSave").textContent = "고친 내용 저장"; $("#dCancel").classList.remove("hidden"); $("#dTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+  const hid = new Set(ov.hidden);
+  $("#builtinTexts").innerHTML = `<table><thead><tr><th>보이기</th><th>언어</th><th>유형</th><th>제목</th><th>줄 수</th></tr></thead><tbody>${
+    window.TYPING_TEXTS.map((t) => `<tr><td><input type="checkbox" data-bid="${t.id}" ${hid.has(t.id) ? "" : "checked"}></td><td>${LANG[t.lang]}</td><td>${KIND[t.kind]}</td><td>${esc(t.title)}</td><td class="num">${t.body.split("\n").filter((l) => l.trim()).length}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+function resetEdit() { editId = null; $("#dTitle").value = ""; $("#dBody").value = ""; $("#dSave").textContent = "저장"; $("#dCancel").classList.add("hidden"); }
+$("#dCancel").onclick = resetEdit;
+$("#dSave").onclick = async () => {
+  const item = { lang: $("#dLang").value, kind: $("#dKind").value, title: $("#dTitle").value, body: $("#dBody").value };
+  try {
+    if (editId) await api("/api/teacher/texts/" + editId, { method: "PUT", body: item });
+    else await api("/api/teacher/texts", { method: "POST", body: item });
+    flash("#dMsg", "ok", "저장했습니다."); resetEdit(); await loadOverview(); renderTexts(); fillTestFrom();
+  } catch (e) { flash("#dMsg", "err", e.message); }
+};
+$("#uFiles").onchange = async (e) => {
+  const files = [...e.target.files];
+  if (!files.length) return;
+  const items = [];
+  for (const f of files) {
+    let text = await f.text();
+    // UTF-8 로 읽었는데 깨진 글자(�)가 있으면 한글 윈도 기본 인코딩(EUC-KR)으로 다시 읽어 본다
+    if (text.includes("�")) { try { text = new TextDecoder("euc-kr").decode(await f.arrayBuffer()); } catch {} }
+    items.push({ lang: $("#uLang").value, kind: $("#uKind").value, title: f.name.replace(/\.txt$/i, ""), body: text.replace(/^﻿/, "") });
+  }
+  $("#uPreview").innerHTML = items.map((it) => `<div class="card"><b>${esc(it.title)}</b> <span class="pill">${LANG[it.lang]} · ${KIND[it.kind]}</span><div class="pre">${esc(it.body.slice(0, 300))}</div></div>`).join("") +
+    `<div class="row"><button class="btn primary" id="uSave">${items.length}개 올리기</button><span id="uMsg"></span></div>`;
+  $("#uSave").onclick = async () => {
+    try {
+      const d = await api("/api/teacher/texts", { method: "POST", body: { items } });
+      $("#uPreview").innerHTML = `<div class="msg ok">${d.added}개 올렸습니다. 학생 화면 지문 목록에 바로 나옵니다.</div>`;
+      e.target.value = ""; await loadOverview(); renderTexts(); fillTestFrom();
+    } catch (err) { flash("#uMsg", "err", err.message); }
+  };
+};
+$("#saveHidden").onclick = async () => {
+  const ids = [...document.querySelectorAll("[data-bid]")].filter((c) => !c.checked).map((c) => c.dataset.bid);
+  try { await api("/api/teacher/hidden", { method: "POST", body: { ids } }); ov.hidden = ids; flash("#hidMsg", "ok", `저장했습니다 (숨김 ${ids.length}개).`); }
+  catch (e) { flash("#hidMsg", "err", e.message); }
+};
+
+$("#wipeBtn").onclick = async () => {
+  if (!confirm("모든 학생의 타자 연습 기록과 검정 결과를 지웁니다. 되돌릴 수 없습니다. 계속할까요?")) return;
+  try { await api("/api/teacher/wipe", { method: "POST", body: { confirm: $("#wipeConfirm").value.trim() } }); flash("#wipeMsg", "ok", "지웠습니다."); }
+  catch (e) { flash("#wipeMsg", "err", e.message); }
+};
+
+if (token) enter();
+</script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>타자연습</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="texts.js"></script>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#fff; --ink:#1d2330; --muted:#5d6678; --line:#dfe3ea;
+  --brand:#2f6bff; --brand-ink:#fff; --brand-soft:#e8efff;
+  --ok:#14804a; --ok-soft:#e3f5ea; --bad:#c4321f; --bad-soft:#fdecea; --warn:#a15c00; --warn-soft:#fff4df;
+  --exam:#7a3cd6; --exam-soft:#f1e9ff;
+  --mono:"JetBrains Mono","Pretendard",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard",system-ui,sans-serif;font-size:15px;line-height:1.55;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hidden,[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#b9c1cf}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.exam{background:var(--exam);border-color:var(--exam);color:#fff}
+.btn.small{padding:4px 10px;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--brand)}
+.pill.exam{background:var(--exam-soft);color:var(--exam)}
+.pill.gray{background:#eef0f4;color:var(--muted)}
+.msg{border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.msg.err{background:var(--bad-soft);color:var(--bad)}
+.msg.info{background:var(--brand-soft);color:#1f4bb8}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+
+header.top{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;margin-right:auto}
+.who{color:var(--muted);font-size:14px}
+nav.tabs{display:flex;gap:4px;padding:10px 18px 0;max-width:1000px;margin:0 auto}
+nav.tabs button{border:1px solid var(--line);border-bottom:none;background:#eef0f4;border-radius:10px 10px 0 0;padding:8px 16px;cursor:pointer;font-weight:700;color:var(--muted)}
+nav.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink)}
+nav.tabs .badge{display:inline-block;min-width:8px;height:8px;border-radius:50%;background:var(--exam);margin-left:6px;vertical-align:middle}
+main{max-width:1000px;margin:0 auto;padding:0 18px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:20px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.grp label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:8px 16px;cursor:pointer;font-weight:700;color:var(--muted);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:220px}
+.hint{color:var(--muted);font-size:13px;margin-top:10px}
+
+/* 연습 화면 */
+#stage{margin-top:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{flex:1;min-width:110px;background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stat b{display:block;font-size:24px;font-family:var(--mono);line-height:1.2}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.stat.timer b{color:var(--brand)}
+.stat.timer.ending b{color:var(--bad)}
+.board{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.line{font-family:var(--mono);white-space:pre;overflow-x:auto;font-size:20px;line-height:1.6;min-height:1.6em}
+.line.done{color:#a3abb9;font-size:16px}
+.line.next{color:#7b8496;font-size:17px}
+.line.cur{font-size:24px;padding:4px 0}
+.c-ok{color:var(--ok)}
+.c-bad{color:#fff;background:var(--bad);border-radius:3px}
+.c-cur{color:var(--ink);text-decoration:underline}
+.c-next{color:var(--ink);background:#dfe8ff;border-radius:3px}
+.c-todo{color:var(--ink)}
+.indent{color:#c7ccd6}
+.extra{color:#fff;background:var(--bad);border-radius:3px;margin-left:2px;font-size:14px;padding:0 4px}
+#typeBox{width:100%;margin-top:12px;font-family:var(--mono);font-size:22px;padding:10px 14px;border:2px solid var(--brand);border-radius:10px;background:#fff}
+#typeBox:disabled{border-color:var(--line);background:#f3f4f7}
+.word-big{font-size:34px;font-family:var(--mono);text-align:center;padding:10px 0}
+.word-queue{text-align:center;color:#7b8496;font-family:var(--mono);font-size:17px}
+.progress{height:6px;background:#eceff4;border-radius:6px;margin-top:12px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);width:0}
+.result{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.result h3{margin:0 0 10px}
+.result .big{display:flex;gap:14px;flex-wrap:wrap}
+.result .big div{flex:1;min-width:120px;text-align:center;background:#f7f8fb;border-radius:10px;padding:12px}
+.result .big b{display:block;font-size:30px;font-family:var(--mono)}
+.result .big span{font-size:13px;color:var(--muted);font-weight:700}
+.test-bar{display:flex;align-items:center;gap:12px;background:var(--exam-soft);color:#4b2390;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-weight:700}
+.test-bar .t{margin-left:auto;font-family:var(--mono);font-size:22px}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{color:var(--muted);font-size:13px}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+tr.me td{background:#fff8d6;font-weight:700}
+.rank-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.rank-card{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.rank-card b{display:block;font-size:26px}
+.rank-card span{color:var(--muted);font-size:13px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.line.cur{font-size:19px}}
+h2{font-size:17px;margin:18px 0 8px}
+
+/* 로그인 */
+dialog{border:none;border-radius:16px;padding:26px;width:min(420px,92vw);box-shadow:0 10px 40px rgba(20,30,60,.2)}
+dialog::backdrop{background:rgba(20,25,40,.45)}
+dialog h2{margin:0 0 14px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:700}
+.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.test-card{border:1px solid #dccbff;background:#fbf8ff;border-radius:12px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.test-card .t{font-weight:700;margin-right:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>⌨️ 타자연습</h1>
+  <span class="who" id="who">로그인하지 않음 — 연습은 되지만 기록·순위에 들어가지 않습니다</span>
+  <button class="btn small" id="loginBtn">로그인</button>
+  <button class="btn small hidden" id="logoutBtn">로그아웃</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="practice">연습</button>
+  <button role="tab" aria-selected="false" data-tab="ranking">순위</button>
+  <button role="tab" aria-selected="false" data-tab="mine">내 기록</button>
+  <button role="tab" aria-selected="false" data-tab="test">타자검정<span class="badge hidden" id="testBadge"></span></button>
+</nav>
+
+<main>
+  <!-- 연습 -->
+  <section class="panel" id="tab-practice">
+    <div class="row" id="chooser">
+      <div class="grp"><label>언어</label>
+        <div class="seg" id="segLang">
+          <button data-v="ko" aria-pressed="true">한글</button><button data-v="en" aria-pressed="false">영어</button><button data-v="py" aria-pressed="false">파이썬</button>
+        </div></div>
+      <div class="grp"><label>유형</label>
+        <div class="seg" id="segKind">
+          <button data-v="word" aria-pressed="true">단어</button><button data-v="short" aria-pressed="false">단문</button><button data-v="long" aria-pressed="false">장문</button>
+        </div></div>
+      <div class="grp"><label for="textSel">지문</label><select id="textSel"></select></div>
+      <div class="grp"><button class="btn primary" id="startBtn">시작</button></div>
+    </div>
+    <p class="hint" id="kindHint"></p>
+
+    <div id="stage" class="hidden">
+      <div class="test-bar hidden" id="testBar"><span id="testTitle">타자검정</span><span class="pill exam">결과는 끝난 뒤 본인만 볼 수 있습니다</span><span class="t" id="testTimer">3:00</span></div>
+      <div class="stats" id="stats">
+        <div class="stat timer" id="statTime"><span id="timeLabel">시간</span><b id="sTime">0:00</b></div>
+        <div class="stat"><span>타수 (타/분)</span><b id="sCpm">0</b></div>
+        <div class="stat"><span>정확도</span><b id="sAcc">-</b></div>
+        <div class="stat" id="statProg"><span>진행</span><b id="sProg">0</b></div>
+      </div>
+      <div class="board" id="board"></div>
+      <input id="typeBox" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="여기에 입력하세요 — 줄을 다 치면 Enter">
+      <div class="progress"><i id="progBar"></i></div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="stopBtn">그만하기</button></div>
+    </div>
+    <div id="result" class="result hidden"></div>
+  </section>
+
+  <!-- 순위 -->
+  <section class="panel hidden" id="tab-ranking">
+    <div class="row">
+      <div class="grp"><label>언어</label>
+        <div class="seg" id="segRankLang">
+          <button data-v="ko" aria-pressed="true">한글</button><button data-v="en" aria-pressed="false">영어</button><button data-v="py" aria-pressed="false">파이썬</button>
+        </div></div>
+    </div>
+    <p class="hint">순위는 <b>장문연습(3분)</b> 기록만 반영합니다. 점수 = 타수 × 정확도. 학생마다 학년도(3월~다음 해 2월) 최고 점수로 매깁니다.</p>
+    <div id="rankBody"></div>
+  </section>
+
+  <!-- 내 기록 -->
+  <section class="panel hidden" id="tab-mine"><div id="mineBody"></div></section>
+
+  <!-- 타자검정 -->
+  <section class="panel hidden" id="tab-test">
+    <p class="hint" style="margin-top:0">타자검정은 선생님이 열어 준 때에만, 한 번만 볼 수 있습니다. 3분 동안 치며, 치는 동안에는 타수가 보이지 않습니다. 결과는 끝난 뒤 본인만 볼 수 있습니다.</p>
+    <div id="testBody"></div>
+  </section>
+</main>
+
+<dialog id="loginDlg">
+  <h2>로그인</h2>
+  <p class="hint" style="margin-top:0">파이썬 코딩 연습장과 같은 학번·PIN 을 씁니다.</p>
+  <form id="pinForm">
+    <label class="field"><span>학번</span><input id="inNo" inputmode="numeric" autocomplete="username" required></label>
+    <label class="field"><span>PIN</span><input id="inPin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+    <div id="loginMsg"></div>
+    <div class="row"><button class="btn primary" type="submit">로그인</button><button class="btn" type="button" id="loginCancel">닫기</button></div>
+  </form>
+  <div id="googleWrap" class="hidden"><div class="or">또는</div><div id="gBtn"></div></div>
+</dialog>
+
+<script>
+"use strict";
+const E = window.TypingEngine;
+const API = ((window.TYPING_CONFIG || {}).API_BASE || "").replace(/\/+$/, "");
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LANG_NAME = { ko: "한글", en: "영어", py: "파이썬" };
+const KIND_NAME = { word: "단어", short: "단문", long: "장문" };
+const WORD_ROUND = 30, SHORT_ROUND = 10, LONG_SEC = 180;
+
+let token = localStorage.getItem("typing_token") || "";
+let me = null;
+try { me = JSON.parse(localStorage.getItem("typing_me") || "null"); } catch {}
+let serverTexts = [], hiddenBuiltin = [];
+let lang = "ko", kind = "word", rankLang = "ko";
+
+async function api(path, opts = {}) {
+  if (!API) throw new Error("서버가 설정되지 않았습니다.");
+  const headers = { "Content-Type": "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  const r = await fetch(API + path, { method: opts.method || "GET", headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  let d = {};
+  try { d = await r.json(); } catch {}
+  if (r.status === 401 && token && !path.startsWith("/api/login")) { setLogin(null, null); }
+  if (!r.ok) throw new Error(d.error || `서버 오류 (${r.status})`);
+  return d;
+}
+
+/* ---------- 로그인 ---------- */
+function setLogin(t, st) {
+  token = t || ""; me = st || null;
+  if (token) { localStorage.setItem("typing_token", token); localStorage.setItem("typing_me", JSON.stringify(me)); }
+  else { localStorage.removeItem("typing_token"); localStorage.removeItem("typing_me"); }
+  $("#who").textContent = me ? `${me.className} ${me.name} (${me.studentNo})` : "로그인하지 않음 — 연습은 되지만 기록·순위에 들어가지 않습니다";
+  $("#loginBtn").classList.toggle("hidden", !!me);
+  $("#logoutBtn").classList.toggle("hidden", !me);
+  refreshTests();
+}
+$("#loginBtn").onclick = () => { if (!API) return alert("서버가 설정되지 않아 로그인할 수 없습니다. 로그인 없이 연습할 수 있습니다."); $("#loginMsg").innerHTML = ""; $("#loginDlg").showModal(); };
+$("#loginCancel").onclick = () => $("#loginDlg").close();
+$("#logoutBtn").onclick = async () => { try { await api("/api/logout", { method: "POST" }); } catch {} setLogin(null, null); showTab("practice"); };
+$("#pinForm").onsubmit = async (e) => {
+  e.preventDefault();
+  $("#loginMsg").innerHTML = `<div class="msg info">확인하는 중…</div>`;
+  try {
+    const d = await api("/api/login/pin", { method: "POST", body: { studentNo: $("#inNo").value.trim(), pin: $("#inPin").value.trim() } });
+    $("#inPin").value = "";
+    setLogin(d.token, d.student);
+    $("#loginDlg").close();
+  } catch (err) { $("#loginMsg").innerHTML = `<div class="msg err">${esc(err.message)}</div>`; }
+};
+async function setupGoogle() {
+  try {
+    const c = await api("/api/config");
+    if (!c.google || !c.googleClientId) return;
+    const s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    s.onload = () => {
+      google.accounts.id.initialize({
+        client_id: c.googleClientId,
+        callback: async (resp) => {
+          try { const d = await api("/api/login/google", { method: "POST", body: { credential: resp.credential } }); setLogin(d.token, d.student); $("#loginDlg").close(); }
+          catch (err) { $("#loginMsg").innerHTML = `<div class="msg err">${esc(err.message)}</div>`; }
+        },
+      });
+      google.accounts.id.renderButton($("#gBtn"), { theme: "outline", size: "large", text: "signin_with", locale: "ko" });
+      $("#googleWrap").classList.remove("hidden");
+    };
+    document.head.appendChild(s);
+  } catch {}
+}
+
+/* ---------- 탭 ---------- */
+function showTab(name) {
+  if (run && run.mode === "test" && name !== "practice") return alert("검정 중에는 다른 탭으로 갈 수 없습니다.");
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name));
+  for (const t of ["practice", "ranking", "mine", "test"]) $("#tab-" + t).classList.toggle("hidden", t !== name);
+  if (name === "ranking") loadRanking();
+  if (name === "mine") loadMine();
+  if (name === "test") loadTests();
+}
+document.querySelectorAll("nav.tabs button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+
+function segment(el, onPick) {
+  el.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+    if (run && !run.finished) return;
+    el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    onPick(b.dataset.v);
+  }));
+}
+segment($("#segLang"), (v) => { lang = v; fillTexts(); });
+segment($("#segKind"), (v) => { kind = v; fillTexts(); });
+segment($("#segRankLang"), (v) => { rankLang = v; loadRanking(); });
+
+/* ---------- 지문 ---------- */
+function allTexts() {
+  const hid = new Set(hiddenBuiltin);
+  return window.TYPING_TEXTS.filter((t) => !hid.has(t.id)).concat(serverTexts);
+}
+function textsFor(l, k) { return allTexts().filter((t) => t.lang === l && t.kind === k); }
+function fillTexts() {
+  const list = textsFor(lang, kind);
+  const sel = $("#textSel");
+  sel.innerHTML = (list.length > 1 ? `<option value="*">전체에서 무작위</option>` : "") +
+    list.map((t) => `<option value="${esc(t.id)}">${esc(t.title)}${/^b-/.test(t.id) ? "" : " (선생님)"}</option>`).join("");
+  $("#startBtn").disabled = !list.length;
+  $("#kindHint").textContent = !list.length ? "이 언어·유형의 지문이 없습니다." :
+    kind === "word" ? `낱말 ${WORD_ROUND}개를 차례로 칩니다. 낱말을 다 치고 Space 나 Enter 를 누르면 다음 낱말로 넘어갑니다.` :
+    kind === "short" ? `문장 ${SHORT_ROUND}개를 칩니다. 문장을 다 치고 Enter 를 누르면 다음 문장으로 넘어갑니다. 틀린 글자는 Backspace 로 고칠 수 있습니다.` :
+    `3분 동안 칩니다 (첫 글자를 치면 시간이 흐릅니다). 지문을 다 치면 다음 지문이 이어서 나옵니다.` + (me ? " 이 기록이 순위에 반영됩니다." : " 로그인하면 기록이 순위에 반영됩니다.") +
+    (lang === "py" ? " 줄 앞 들여쓰기는 치지 않아도 됩니다." : "");
+}
+async function loadServerTexts() {
+  if (!API) return;
+  try { const d = await api("/api/texts"); serverTexts = d.texts || []; hiddenBuiltin = d.hidden || []; fillTexts(); } catch {}
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const linesOf = (body) => String(body).split("\n").filter((l) => l.trim() !== "");
+
+/* ---------- 연습 진행 ----------
+   run = { mode: word|short|long|test, lang, items[], idx, sum{keys,correct,total}, t0, ... } */
+let run = null, tick = null;
+
+function pickTexts() {
+  const v = $("#textSel").value, list = textsFor(lang, kind);
+  return v === "*" ? list : list.filter((t) => t.id === v);
+}
+
+async function startPractice() {
+  const texts = pickTexts();
+  if (!texts.length) return;
+  let items;
+  if (kind === "word") items = shuffle(texts.flatMap((t) => linesOf(t.body).map((s) => s.trim()))).slice(0, WORD_ROUND);
+  else if (kind === "short") items = shuffle(texts.flatMap((t) => linesOf(t.body).map((s) => s.trim()))).slice(0, SHORT_ROUND);
+  let lastId = "";
+  if (kind === "long") { const t = texts[Math.floor(Math.random() * texts.length)]; lastId = t.id; items = linesOf(t.body); }
+  run = { mode: kind, lang, items, idx: 0, sum: { keys: 0, correct: 0, total: 0 }, t0: 0, done: [], lastId,
+          pool: textsFor(lang, "long"), runId: null, finished: false, textId: texts.length === 1 ? texts[0].id : "*" };
+  if (kind === "long" && me) {
+    try { run.runId = (await api("/api/run/start", { method: "POST", body: { lang } })).runId; }
+    catch (e) { run.saveNote = "기록 저장을 시작하지 못했습니다: " + e.message; }
+  }
+  openStage();
+}
+
+function openStage() {
+  $("#result").classList.add("hidden");
+  $("#stage").classList.remove("hidden");
+  $("#chooser").classList.add("hidden");
+  $("#kindHint").classList.add("hidden");
+  const isTest = run.mode === "test";
+  $("#testBar").classList.toggle("hidden", !isTest);
+  $("#stats").classList.toggle("hidden", isTest);
+  $("#stopBtn").classList.toggle("hidden", isTest);
+  $("#timeLabel").textContent = run.mode === "long" ? "남은 시간" : "시간";
+  $("#statProg").querySelector("span").textContent = run.mode === "word" ? "낱말" : run.mode === "short" ? "문장" : "줄";
+  const box = $("#typeBox");
+  box.disabled = false; box.value = "";
+  box.placeholder = run.mode === "word" ? "낱말을 치고 Space 또는 Enter" : "여기에 입력하세요 — 줄을 다 치면 Enter";
+  render(); updateStats();
+  clearInterval(tick); tick = setInterval(onTick, 200);
+  box.focus();
+}
+
+function currentTarget() { return run.items[run.idx] || ""; }
+
+function lineHtml(target, typed, composing) {
+  const indent = (String(target).match(/^[ \t]*/) || [""])[0];
+  const m = E.marks(typed, target, composing);
+  let h = indent ? `<span class="indent">${esc(indent)}</span>` : "";
+  m.chars.forEach((ch, i) => {
+    const show = ch === " " && m.marks[i] === "bad" ? "·" : ch;
+    h += `<span class="c-${m.marks[i]}">${esc(show)}</span>`;
+  });
+  if (m.extra) h += `<span class="extra">+${m.extra}</span>`;
+  return h || "&nbsp;";
+}
+
+function render(composing = false) {
+  const typed = $("#typeBox").value;
+  const b = $("#board");
+  if (run.mode === "word") {
+    b.innerHTML = `<div class="word-big">${lineHtml(currentTarget(), typed, composing)}</div>` +
+      `<div class="word-queue">${run.items.slice(run.idx + 1, run.idx + 5).map(esc).join("&nbsp;&nbsp;&nbsp;") || "&nbsp;"}</div>`;
+  } else {
+    const prev = run.done.slice(-1).map((l) => `<div class="line done">${esc(l)}</div>`).join("");
+    const next = run.items.slice(run.idx + 1, run.idx + 3).map((l) => `<div class="line next">${esc(l)}</div>`).join("");
+    b.innerHTML = prev + `<div class="line cur">${lineHtml(currentTarget(), typed, composing)}</div>` + next;
+  }
+  const n = run.mode === "word" || run.mode === "short" ? run.items.length : 0;
+  $("#sProg").textContent = n ? `${run.idx}/${n}` : String(run.done.length);
+  $("#progBar").style.width = n ? (run.idx / n) * 100 + "%" : "0";
+}
+
+function elapsed() { return run.t0 ? Date.now() - run.t0 : 0; }
+function limitMs() { return run.mode === "long" ? LONG_SEC * 1000 : run.mode === "test" ? run.durationSec * 1000 : 0; }
+function fmt(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+function liveSum() {
+  const s = { ...run.sum };
+  const typed = $("#typeBox").value;
+  if (typed && currentTarget()) { const c = E.compareLine(typed, currentTarget(), true); s.keys += c.keys; s.correct += c.correct; s.total += c.total; }
+  return s;
+}
+
+function updateStats() {
+  const lim = limitMs();
+  if (run.mode === "test") {
+    const left = run.endsAt - (Date.now() + run.skew);
+    $("#testTimer").textContent = fmt(left);
+    return;
+  }
+  const el = elapsed();
+  $("#sTime").textContent = lim ? fmt(run.t0 ? lim - el : lim) : fmt(el);
+  $("#statTime").classList.toggle("ending", !!lim && run.t0 && lim - el < 30000);
+  if (!run.t0) { $("#sCpm").textContent = "0"; $("#sAcc").textContent = "-"; return; }
+  const st = E.stats(liveSum(), el);
+  $("#sCpm").textContent = st.cpm;
+  $("#sAcc").textContent = st.acc + "%";
+}
+
+function onTick() {
+  if (!run || run.finished) return;
+  if (run.mode === "test") {
+    updateStats();
+    if (Date.now() + run.skew >= run.endsAt) finishRun(true);
+    return;
+  }
+  if (!run.t0) return;
+  updateStats();
+  if (run.mode === "long" && elapsed() >= LONG_SEC * 1000) finishRun(true);
+}
+
+function commitLine() {
+  if (!run || run.finished) return;
+  const box = $("#typeBox");
+  let typed = box.value;
+  if (run.mode === "word") typed = typed.trim();
+  if (!typed.trim()) return;                     // 빈 줄 Enter 는 무시 (한글 조합 중 Enter 가 두 번 오는 경우도 막음)
+  const target = currentTarget();
+  const c = E.compareLine(typed, target);
+  run.sum.keys += c.keys; run.sum.correct += c.correct; run.sum.total += c.total;
+  run.done.push(target);
+  run.idx++;
+  box.value = "";
+  if (run.idx >= run.items.length) {
+    if (run.mode === "word" || run.mode === "short") return finishRun(false);
+    // 장문·검정: 지문을 다 치면 이어서
+    if (run.mode === "long") {
+      let cand = run.pool.filter((t) => t.id !== run.lastId);
+      if (!cand.length) cand = run.pool;
+      const nt = cand[Math.floor(Math.random() * cand.length)];
+      run.lastId = nt.id;
+      run.items = run.items.concat(linesOf(nt.body));
+    } else run.items = run.items.concat(linesOf(run.body));
+  }
+  render(); updateStats();
+}
+
+const box = $("#typeBox");
+let pendingEnter = false;
+box.addEventListener("keydown", (e) => {
+  if (!run || run.finished) return;
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (e.isComposing || e.keyCode === 229) { pendingEnter = true; return; }
+    commitLine();
+  }
+});
+box.addEventListener("compositionend", () => { if (pendingEnter) { pendingEnter = false; setTimeout(commitLine, 0); } });
+box.addEventListener("input", (e) => {
+  if (!run || run.finished) return;
+  if (!run.t0 && run.mode !== "test" && box.value) run.t0 = Date.now();
+  const v = box.value;
+  if (run.mode === "word" && / $/.test(v)) { if (v.trim()) commitLine(); else box.value = ""; return; }
+  // 줄보다 길게 치고 띄어쓰기를 하면 다음 줄로
+  if (run.mode !== "word" && / $/.test(v) && [...E.lineBody(v.replace(/^[ \t]+/, ""))].length > [...E.lineBody(currentTarget())].length) {
+    box.value = v.slice(0, -1); commitLine(); return;
+  }
+  render(e.isComposing); updateStats();
+});
+for (const ev of ["paste", "drop"]) box.addEventListener(ev, (e) => e.preventDefault());
+box.addEventListener("contextmenu", (e) => e.preventDefault());
+
+$("#startBtn").onclick = startPractice;
+$("#stopBtn").onclick = () => {
+  if (!run) return;
+  if (run.mode === "long") { if (!confirm("3분을 채우지 않으면 기록이 남지 않습니다. 그만할까요?")) return; closeStage(); return; }
+  if (run.idx === 0 || !run.t0) { closeStage(); return; }
+  finishRun(false, true);
+};
+
+function closeStage() {
+  clearInterval(tick);
+  if (run) run.finished = true;
+  run = null;
+  $("#stage").classList.add("hidden");
+  $("#chooser").classList.remove("hidden");
+  $("#kindHint").classList.remove("hidden");
+}
+
+async function finishRun(timeUp, early = false) {
+  if (run.finished) return;
+  run.finished = true;
+  clearInterval(tick);
+  const r = run;
+  const box = $("#typeBox");
+  // 시간이 다 되어 치다 만 줄은 친 데까지 넣는다
+  if (timeUp && box.value.trim()) {
+    const c = E.compareLine(box.value, currentTarget(), true);
+    r.sum.keys += c.keys; r.sum.correct += c.correct; r.sum.total += c.total;
+  }
+  box.value = ""; box.disabled = true;
+  const ms = r.mode === "long" ? LONG_SEC * 1000 : r.mode === "test" ? r.durationSec * 1000 : Math.max(elapsed(), 1000);
+  const st = E.stats(r.sum, ms);
+  const res = $("#result");
+  res.classList.remove("hidden");
+
+  if (r.mode === "test") {
+    res.innerHTML = `<h3>제출하는 중…</h3>`;
+    try {
+      const d = await api("/api/test/finish", { method: "POST", body: { testId: r.testId, keys: r.sum.keys, correct: r.sum.correct, total: r.sum.total, blur: r.blur } });
+      res.innerHTML = `<h3>타자검정 «${esc(r.title)}» 제출되었습니다</h3>
+        <p class="hint">이 결과는 본인과 선생님만 볼 수 있으며 순위에는 들어가지 않습니다.</p>
+        <div class="big"><div><b>${d.result.cpm}</b><span>타수 (타/분)</span></div><div><b>${d.result.acc}%</b><span>정확도</span></div><div><b>${d.result.score}</b><span>점수 (타수×정확도)</span></div></div>
+        <div class="row" style="margin-top:14px"><button class="btn" onclick="closeStage();$('#result').classList.add('hidden');showTab('test')">확인</button></div>`;
+    } catch (e) {
+      res.innerHTML = `<div class="msg err">제출하지 못했습니다: ${esc(e.message)}</div><button class="btn primary" id="retrySubmit">다시 제출</button>`;
+      $("#retrySubmit").onclick = () => { r.finished = false; run = r; finishRun(false); };
+    }
+    return;
+  }
+
+  let saveMsg = "";
+  if (early) saveMsg = `<div class="msg warn">중간에 그만두어 지금까지 친 만큼만 계산했습니다.</div>`;
+  if (me && !early) {
+    if (r.mode === "long" && !r.runId) saveMsg = `<div class="msg warn">${esc(r.saveNote || "기록을 저장하지 못했습니다.")}</div>`;
+    else {
+      try {
+        const d = await api("/api/records", { method: "POST", body: { lang: r.lang, kind: r.mode, textId: r.textId, keys: r.sum.keys, correct: r.sum.correct, total: r.sum.total, ms, runId: r.runId } });
+        saveMsg = d.saved ? `<div class="msg ok">기록을 저장했습니다.${r.mode === "long" ? " 순위에 반영됩니다." : ""}</div>` : "";
+      } catch (e) { saveMsg = `<div class="msg err">기록을 저장하지 못했습니다: ${esc(e.message)}</div>`; }
+    }
+  } else if (!me) saveMsg = `<div class="msg info">로그인하지 않아 기록은 저장되지 않았습니다.</div>`;
+
+  res.innerHTML = `<h3>${LANG_NAME[r.lang]} ${KIND_NAME[r.mode]}연습 결과</h3>
+    <div class="big">
+      <div><b>${st.cpm}</b><span>타수 (타/분)</span></div>
+      <div><b>${st.acc}%</b><span>정확도</span></div>
+      ${r.mode === "long" ? `<div><b>${st.score}</b><span>점수 (타수×정확도)</span></div>` : `<div><b>${fmt(ms)}</b><span>걸린 시간</span></div>`}
+    </div>${saveMsg}
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="againBtn">다시 하기</button><button class="btn" id="backBtn">다른 연습 고르기</button>
+    ${r.mode === "long" && me ? `<button class="btn" id="toRank">순위 보기</button>` : ""}</div>`;
+  $("#againBtn").onclick = () => { closeStage(); startPractice(); };
+  $("#backBtn").onclick = () => { closeStage(); res.classList.add("hidden"); };
+  if ($("#toRank")) $("#toRank").onclick = () => { closeStage(); res.classList.add("hidden"); rankLang = r.lang; document.querySelectorAll("#segRankLang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === rankLang)); showTab("ranking"); };
+}
+
+/* ---------- 순위 ---------- */
+async function loadRanking() {
+  const el = $("#rankBody");
+  if (!me) { el.innerHTML = `<div class="msg info">순위는 로그인한 학생만 볼 수 있습니다.</div>`; return; }
+  el.innerHTML = `<p class="hint">불러오는 중…</p>`;
+  try {
+    const d = await api("/api/ranking?lang=" + rankLang);
+    const m = d.mine;
+    el.innerHTML = `<p class="hint">${esc(d.year)} · ${LANG_NAME[d.lang]} 장문</p>
+      <div class="rank-cards">
+        <div class="rank-card"><span>내 최고 점수</span><b>${m ? m.score : "-"}</b><span>${m ? `${m.cpm}타 · ${m.acc}%` : "장문 기록 없음"}</span></div>
+        <div class="rank-card"><span>${d.grade ? d.grade + "학년" : "학년"} 전체 (${d.gradeCount}명)</span><b>${m ? m.gradeBucket : "-"}</b></div>
+        <div class="rank-card"><span>우리 반 (${d.classCount}명)</span><b>${m ? m.classRank + "위" : "-"}</b></div>
+      </div>
+      <div class="two">
+        <div><h2>${d.grade ? d.grade + "학년" : "학년"} 상위 10위</h2>${rankTable(d.gradeTop, false)}</div>
+        <div><h2>우리 반 상위 10위</h2>${rankTable(d.classTop, true)}</div>
+      </div>`;
+  } catch (e) { el.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+function rankTable(rows, detail) {
+  if (!rows.length) return `<p class="hint">아직 기록이 없습니다.</p>`;
+  return `<table><thead><tr><th class="num">순위</th><th>이름</th><th class="num">점수</th>${detail ? `<th class="num">타수</th><th class="num">정확도</th>` : ""}</tr></thead><tbody>` +
+    rows.map((r) => `<tr class="${r.me ? "me" : ""}"><td class="num">${r.rank}</td><td>${esc(r.who)}</td><td class="num">${r.score}</td>${detail ? `<td class="num">${r.cpm}</td><td class="num">${r.acc}%</td>` : ""}</tr>`).join("") +
+    `</tbody></table>`;
+}
+
+/* ---------- 내 기록 ---------- */
+async function loadMine() {
+  const el = $("#mineBody");
+  if (!me) { el.innerHTML = `<div class="msg info">로그인하면 내 연습 기록을 볼 수 있습니다.</div>`; return; }
+  el.innerHTML = `<p class="hint">불러오는 중…</p>`;
+  try {
+    const d = await api("/api/records/mine");
+    const best = Object.fromEntries(d.best.map((b) => [b.lang, b]));
+    const title = (id) => (allTexts().find((t) => t.id === id) || {}).title || (id === "*" ? "무작위" : "");
+    el.innerHTML = `<h2 style="margin-top:0">장문 최고 기록 — ${esc(d.year)}</h2>
+      <div class="rank-cards">${["ko", "en", "py"].map((l) => `<div class="rank-card"><span>${LANG_NAME[l]}</span><b>${best[l] ? best[l].score : "-"}</b><span>${best[l] ? `${best[l].cpm}타 · ${best[l].acc}% · ${best[l].n}회` : "기록 없음"}</span></div>`).join("")}</div>
+      <h2>최근 연습 (30개)</h2>` +
+      (d.recent.length ? `<table><thead><tr><th>날짜</th><th>언어</th><th>유형</th><th>지문</th><th class="num">타수</th><th class="num">정확도</th><th class="num">점수</th></tr></thead><tbody>` +
+        d.recent.map((r) => `<tr><td>${new Date(r.created_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td><td>${LANG_NAME[r.lang]}</td><td>${KIND_NAME[r.kind]}</td><td>${esc(title(r.text_id))}</td><td class="num">${r.cpm}</td><td class="num">${r.acc}%</td><td class="num">${r.kind === "long" ? r.score : "-"}</td></tr>`).join("") +
+        `</tbody></table>` : `<p class="hint">아직 기록이 없습니다.</p>`);
+  } catch (e) { el.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+
+/* ---------- 타자검정 ---------- */
+let tests = [];
+async function refreshTests() {
+  tests = [];
+  if (me) { try { tests = (await api("/api/test")).tests; } catch {} }
+  $("#testBadge").classList.toggle("hidden", !tests.some((t) => t.state === "ready" || t.state === "running"));
+  return tests;
+}
+async function loadTests() {
+  const el = $("#testBody");
+  if (!me) { el.innerHTML = `<div class="msg info">타자검정은 로그인해야 볼 수 있습니다.</div>`; return; }
+  el.innerHTML = `<p class="hint">불러오는 중…</p>`;
+  await refreshTests();
+  if (!tests.length) { el.innerHTML = `<div class="msg info">지금 열린 타자검정이 없습니다.</div>`; return; }
+  el.innerHTML = tests.map((t) => `<div class="test-card"><span class="t">${esc(t.title)} <span class="pill exam">${LANG_NAME[t.lang]} · ${Math.round(t.durationSec / 60)}분</span></span>` +
+    (t.state === "done" ? `<span>내 결과: <b>${t.result.cpm}타</b> · 정확도 <b>${t.result.acc}%</b> · 점수 <b>${t.result.score}</b></span>` :
+     t.state === "expired" ? `<span class="pill gray">시간이 지나 제출되지 않았습니다 — 선생님께 문의</span>` :
+     `<button class="btn exam" data-test="${t.id}">${t.state === "running" ? "이어서 보기" : "응시하기"}</button>`) + `</div>`).join("");
+  el.querySelectorAll("[data-test]").forEach((b) => (b.onclick = () => beginTest(+b.dataset.test)));
+}
+async function beginTest(id) {
+  const t = tests.find((x) => x.id === id);
+  if (t.state === "ready" && !confirm(`«${t.title}» 검정을 시작할까요?\n\n· 시작하면 바로 ${Math.round(t.durationSec / 60)}분이 흐릅니다.\n· 한 번만 볼 수 있습니다.\n· 치는 동안 타수는 보이지 않습니다.`)) return;
+  try {
+    const d = await api("/api/test/start", { method: "POST", body: { testId: id } });
+    showTab("practice");
+    run = { mode: "test", lang: d.lang, testId: d.testId, title: d.title, body: d.body, items: linesOf(d.body), idx: 0, done: [],
+            sum: { keys: 0, correct: 0, total: 0 }, t0: 0, durationSec: d.durationSec, finished: false, blur: 0,
+            skew: d.now - Date.now(), endsAt: d.startedAt + d.durationSec * 1000 };
+    $("#testTitle").textContent = "타자검정 — " + d.title + (d.resumed ? " (이어서)" : "");
+    openStage();
+  } catch (e) { alert(e.message); loadTests(); }
+}
+window.addEventListener("blur", () => { if (run && run.mode === "test" && !run.finished) run.blur++; });
+window.addEventListener("beforeunload", (e) => { if (run && !run.finished && (run.mode === "test" || (run.mode === "long" && run.t0))) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- 시작 ---------- */
+setLogin(token, me);
+fillTexts();
+loadServerTexts();
+if (API) setupGoogle();
+if (token) api("/api/me").then((d) => setLogin(token, d.student)).catch(() => {});
+</script>
+</body>
+</html>
