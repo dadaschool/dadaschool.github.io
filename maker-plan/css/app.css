@@ -1,0 +1,206 @@
+/* =========================================================
+   나만의 작품 설계서 — 화면 모양
+   · 전자칠판 표준(루트 CLAUDE.md) : 본문 20px · 단추 56px 이상 · 강조는 색+굵기+글자 셋 다
+   · 학생은 태블릿(768~1280px), 교사는 전자칠판·PC 에서 본다
+   · 교사 화면 전용 모양은 teacher.html 안의 <style> 에 둔다
+   ========================================================= */
+:root {
+  --bg: #f3f5fa;
+  --card: #ffffff;
+  --ink: #1d2433;
+  --sub: #5a6478;
+  --line: #d5dbe7;
+  --main: #2350d8;        /* 주요 단추 · 고른 것 */
+  --main-soft: #e6edff;
+  --ok: #1d7a3a;
+  --ok-soft: #e3f5e8;
+  --bad: #c62828;
+  --bad-soft: #fde9e9;
+  --warn: #9a5b00;
+  --warn-soft: #fff4dc;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }          /* display:flex 등에 밀리지 않게 (cable-label 에서 겪은 함정) */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 20px; line-height: 1.55;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+
+/* ---------- 머리말 ---------- */
+.top {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px 24px; background: #142a6b; color: #fff;
+}
+.top h1 { margin: 0; font-size: 28px; }
+.badge {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); font-size: 17px; font-weight: 600;
+}
+.band { padding: 12px 24px; font-size: 19px; }
+.band.warn { background: var(--warn-soft); color: var(--warn); border-bottom: 2px solid #f0c674; }
+
+/* ---------- 카드·단추·입력 ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: 0 1px 2px rgba(20, 30, 60, .05);
+}
+.card h2 { margin: 0 0 10px; font-size: 24px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card h2 small { font-size: 17px; color: var(--sub); font-weight: 500; }
+button {
+  cursor: pointer; border: 2px solid var(--line); background: #fff; border-radius: 12px;
+  padding: 8px 16px; min-height: 48px; font-weight: 600;
+}
+button:hover:not(:disabled) { border-color: var(--main); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.big { min-height: 60px; padding: 10px 26px; font-size: 22px; font-weight: 700; }
+button.mid { min-height: 52px; }
+button.primary { background: var(--main); border-color: var(--main); color: #fff; }
+button.primary:hover:not(:disabled) { background: #1a3fb0; }
+button.link { border: 0; background: none; color: var(--sub); text-decoration: underline; min-height: 48px; }
+input, textarea {
+  width: 100%; border: 2px solid var(--line); border-radius: 10px; padding: 10px 14px;
+  background: #fff; min-height: 52px;
+}
+input:focus, textarea:focus { outline: 3px solid #9db4ff; border-color: var(--main); }
+input:disabled, textarea:disabled { background: #f1f3f7; }
+textarea { resize: vertical; min-height: 150px; }
+.hint { color: var(--sub); margin: 4px 0 12px; font-size: 18px; }
+.msg { color: var(--bad); font-weight: 700; min-height: 1.5em; margin: 10px 0; }
+
+/* ---------- 처음 화면 ---------- */
+.start { max-width: 920px; margin: 0 auto; padding: 36px 20px; text-align: center; }
+.start .lead { font-size: 24px; margin: 8px 0 28px; }
+.startBtns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.startBtns button.big { min-width: 280px; min-height: 84px; font-size: 26px; }
+.loadForm { margin-top: 28px; text-align: left; }
+.idRow { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 12px; }
+.idRow label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 18px; }
+
+/* ---------- 쓰기 화면 ---------- */
+.backBar { display: flex; gap: 14px; align-items: stretch; padding: 14px 20px 0; flex-wrap: wrap; }
+.back { min-height: 56px; font-size: 20px; }
+.statusBand {
+  flex: 1; min-width: 300px; border-radius: 12px; padding: 10px 16px; border: 2px solid;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.statusBand b { font-size: 21px; }
+.statusBand small { color: var(--sub); font-size: 16px; }
+.statusBand .reason { font-size: 20px; }
+.statusBand .rl { font-weight: 800; }
+.st-sub, .st-re { background: var(--main-soft); border-color: #9db4ff; color: #142a6b; }
+.st-rej { background: var(--bad-soft); border-color: #ef9a9a; color: #8e1b1b; }
+.st-ok { background: var(--ok-soft); border-color: #86c79a; color: #145c2b; }
+
+.formGrid {
+  display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 16px;
+  padding: 16px 20px 20px; align-items: start;
+}
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.field.bad { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad-soft); }
+/* 칸 번호 동그라미 — 이름을 .no 로 두면 «안 채움» 상태 클래스(.need.no · .checkList li.no)와 겹쳐
+   배지·점검 칩이 34px 동그라미에 갇혀 글자가 한 자씩 세로로 쌓인다(2026-12-09) */
+.stepNo {
+  display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center;
+  background: #142a6b; color: #fff; font-size: 18px; flex: none;
+}
+.need { margin-left: auto; flex: none; white-space: nowrap; font-size: 17px; padding: 2px 12px; border-radius: 999px; font-weight: 800; }
+.need.yes { background: var(--ok-soft); color: var(--ok); }
+.need.no { background: var(--bad-soft); color: var(--bad); }
+.fmsg { margin: 8px 0 0; min-height: 0; font-size: 18px; }
+.fmsg .err { color: var(--bad); font-weight: 800; }
+.fmsg .tip { color: var(--warn); font-weight: 600; }
+.count { margin: 4px 0 0; color: var(--sub); font-size: 17px; text-align: right; }
+
+.addRow { display: flex; gap: 10px; margin-top: 10px; }
+.addRow input { flex: 1; }
+.addRow button { flex: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  min-height: 48px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line);
+  background: #fff; font-weight: 600; font-size: 18px;
+}
+.chip.ex { background: #f7f8fc; color: var(--sub); }
+.chip.on { background: var(--main); border-color: var(--main); color: #fff; font-weight: 800; }
+.chips.sel { min-height: 48px; }
+.chips .empty { color: var(--sub); font-size: 18px; align-self: center; }
+
+.picker { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 4px; }
+.pgroup h3 { margin: 12px 0 0; font-size: 18px; color: var(--sub); }
+.pgroup .chips { margin-top: 6px; }
+.chip.pick.on { background: var(--main-soft); color: #142a6b; border-color: var(--main); }
+
+.funcList { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.funcList li { display: flex; gap: 8px; align-items: center; }
+.funcList .fno { width: 30px; font-weight: 800; text-align: right; flex: none; }
+.funcList input { flex: 1; }
+.funcList .del { flex: none; width: 52px; color: var(--bad); }
+
+/* ---------- 늘 보이는 제출 막대 ---------- */
+.submitBar {
+  position: sticky; bottom: 0; z-index: 5;
+  display: flex; align-items: center; gap: 16px; padding: 12px 20px;
+  background: rgba(255, 255, 255, .97); border-top: 2px solid var(--line);
+  box-shadow: 0 -4px 14px rgba(20, 30, 60, .08);
+}
+.checkList { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.checkList li {
+  padding: 6px 12px; border-radius: 999px; font-size: 17px; font-weight: 700; cursor: pointer;
+  border: 2px solid transparent; white-space: nowrap;
+}
+.checkList li.ok { background: var(--ok-soft); color: var(--ok); }
+.checkList li.no { background: var(--bad-soft); color: var(--bad); border-color: #ef9a9a; }
+#btnSubmit { flex: none; min-width: 260px; }
+#btnSubmit.wait { background: #8b97b5; border-color: #8b97b5; }
+body.locked .picker { display: none; }
+
+/* ---------- 창·알림 ---------- */
+.dlgWrap {
+  position: fixed; inset: 0; z-index: 20; background: rgba(15, 22, 40, .55);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.dlg { width: min(760px, 100%); max-height: 92vh; overflow: auto; padding: 24px 26px; }
+.dlg h2 { font-size: 28px; }
+.dlgBtns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.big2 { font-size: 22px; font-weight: 700; }
+.warnTxt { color: var(--bad); font-weight: 800; }
+.reasonBox { background: var(--bad-soft); border-radius: 10px; padding: 10px 14px; }
+.toast {
+  position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 30;
+  background: #142a6b; color: #fff; padding: 12px 22px; border-radius: 12px; font-weight: 700;
+  max-width: calc(100% - 40px); box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+
+/* ---------- 화면 크기 규칙 (맨 아래에 둔다 — 위의 기본 규칙을 이기게) ---------- */
+/* 넓고 충분히 높은 화면 = 앱 셸 : 머리말·제출 막대는 고정, 세 칸이 각자 스크롤
+   → 어느 칸을 만지든 «제출» 과 «채운 것» 이 늘 보인다([조작은 한 화면에] 규칙) */
+@media (min-width: 1100px) and (min-height: 640px) {
+  body.student.editing { height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  body.student.editing #editor { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  body.student.editing .formGrid { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; padding-bottom: 12px; }
+  body.student.editing .col { overflow: auto; min-height: 0; padding: 2px 4px 12px; }
+  body.student.editing .submitBar { position: static; overflow: hidden; }
+  body.student.editing .field[data-f="parts"] { display: flex; flex-direction: column; height: 100%; min-height: 420px; }
+  body.student.editing .picker { flex: 1; min-height: 0; overflow: auto; }   /* 고른 것·직접 쓰기는 위에 두고 목록만 스크롤 */
+}
+@media (max-width: 1099px) {
+  /* 한 줄로 쌓을 때는 .col 을 풀고 1→6 차례로 */
+  .formGrid { display: flex; flex-direction: column; align-items: stretch; }   /* 위의 align-items:start 가 남으면 카드가 글 길이만큼 줄어든다 */
+  .col { display: contents; }
+  .field[data-f="title"] { order: 1; } .field[data-f="target"] { order: 2; }
+  .field[data-f="keywords"] { order: 3; } .field[data-f="parts"] { order: 4; }
+  .field[data-f="funcs"] { order: 5; } .field[data-f="desc"] { order: 6; }
+}
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  .idRow { grid-template-columns: 1fr; }
+  /* 휴대폰에서는 점검표+단추가 화면의 1/4 을 덮으므로 붙여 두지 않고 글 맨 아래에 둔다.
+     (칸마다 «필수» 표시가 따로 있어 위에서도 무엇이 남았는지 보인다) */
+  .submitBar { flex-direction: column; align-items: stretch; position: static; }
+  #btnSubmit { min-width: 0; }
+  .startBtns button.big { min-width: 0; width: 100%; }
+}

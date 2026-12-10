@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>나만의 작품 설계서</title>
+<link rel="stylesheet" href="css/app.css?v=202612101242">
+</head>
+<body class="student">
+
+<header class="top">
+  <h1>🛠 나만의 작품 설계서</h1>
+  <span class="badge">피지컬 컴퓨팅 · 작품 설계</span>
+</header>
+
+<div id="notReady" class="band warn" hidden>
+  아직 저장할 곳이 연결되지 않았어요. 써 볼 수는 있지만 <b>제출은 안 돼요.</b> 선생님께 말씀하세요.
+</div>
+
+<!-- ① 처음 화면 -->
+<main id="start" class="start">
+  <p class="lead">센서를 써서 <b>누군가의 문제를 해결하는 작품</b>을 설계해 봅시다.</p>
+  <div class="startBtns">
+    <button id="btnNew" class="big primary" type="button">✏️ 새로 쓰기</button>
+    <button id="btnOpen" class="big" type="button">📂 내 설계 불러오기</button>
+  </div>
+
+  <form id="loadForm" class="card loadForm" hidden autocomplete="off">
+    <h2>내 설계 불러오기</h2>
+    <p class="hint">처음 낼 때 쓴 학번·이름·비밀번호(숫자 4자리)를 넣으세요.</p>
+    <div class="idRow">
+      <label>학번 <input id="lSid" inputmode="numeric" maxlength="5" placeholder="10305" autocomplete="off"></label>
+      <label>이름 <input id="lName" maxlength="15" placeholder="홍길동" autocomplete="off"></label>
+      <label>비밀번호 <input id="lPin" type="password" inputmode="numeric" maxlength="4" placeholder="4자리" autocomplete="new-password"></label>
+    </div>
+    <p id="loadMsg" class="msg" role="alert"></p>
+    <button id="btnLoad" class="big primary" type="submit">불러오기</button>
+  </form>
+</main>
+
+<!-- ② 쓰기 화면 -->
+<div id="editor" hidden>
+  <div class="backBar">
+    <button id="btnBack" class="back" type="button">◀ 처음으로</button>
+    <div id="statusBand" class="statusBand" hidden></div>
+  </div>
+
+  <!-- 넓은 화면(1100px~) : 세 칸 [1·2·3 | 4 | 5·6] 이 각자 스크롤 · 좁은 화면 : .col 을 풀고 1→6 차례로 -->
+  <main class="formGrid">
+    <div class="col">
+      <section class="card field" data-f="title">
+        <h2><span class="stepNo">1</span> 작품 제목 <span class="need" data-need="title"></span></h2>
+        <input id="fTitle" maxlength="40" placeholder="예) 어두우면 저절로 켜지는 현관등">
+        <p class="fmsg" data-msg="title"></p>
+      </section>
+
+      <section class="card field" data-f="target">
+        <h2><span class="stepNo">2</span> 누가 쓰나요? <small>(대상자)</small> <span class="need" data-need="target"></span></h2>
+        <input id="fTarget" maxlength="40" placeholder="예) 밤늦게 집에 들어오시는 할머니">
+        <div class="chips ex" id="targetEx" aria-label="대상자 예시"></div>
+        <p class="fmsg" data-msg="target"></p>
+      </section>
+
+      <section class="card field" data-f="keywords">
+        <h2><span class="stepNo">3</span> 핵심 키워드 <small>(1~5개)</small> <span class="need" data-need="keywords"></span></h2>
+        <div class="addRow">
+          <input id="fKeyword" maxlength="15" placeholder="예) 안전 → ＋ 추가">
+          <button id="btnKeyword" class="mid" type="button">＋ 추가</button>
+        </div>
+        <div class="chips sel" id="keywordList"></div>
+        <p class="fmsg" data-msg="keywords"></p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card field" data-f="parts">
+        <h2><span class="stepNo">4</span> 사용할 센서·부품 <small>(3개 이상)</small> <span class="need" data-need="parts"></span></h2>
+        <div class="chips sel" id="partList"></div>
+        <p class="fmsg" data-msg="parts"></p>
+        <div class="addRow">
+          <input id="fPart" maxlength="20" placeholder="목록에 없으면 직접 쓰기">
+          <button id="btnPart" class="mid" type="button">＋ 추가</button>
+        </div>
+        <div id="partPicker" class="picker"></div>
+        
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card field" data-f="funcs">
+        <h2><span class="stepNo">5</span> 기능 <small>(3개 이상 · «~하면 ~한다»)</small> <span class="need" data-need="funcs"></span></h2>
+        <ol id="funcList" class="funcList"></ol>
+        <button id="btnFunc" class="mid" type="button">＋ 기능 더하기</button>
+        <p class="fmsg" data-msg="funcs"></p>
+      </section>
+
+      <section class="card field" data-f="desc">
+        <h2><span class="stepNo">6</span> 작품 설명 <span class="need" data-need="desc"></span></h2>
+        <textarea id="fDesc" maxlength="1000" rows="6" placeholder="어떤 문제를 해결하나요? 센서가 무엇을 느끼고, 작품이 어떻게 움직이나요?"></textarea>
+        <p class="count" id="descCount"></p>
+        <p class="fmsg" data-msg="desc"></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- 늘 보이는 제출 막대 -->
+  <footer class="submitBar">
+    <ul id="checkList" class="checkList" aria-label="채운 것"></ul>
+    <button id="btnSubmit" class="big primary" type="button">제출하기 ▶</button>
+  </footer>
+</div>
+
+<!-- 제출 창 -->
+<div id="dlg" class="dlgWrap" hidden>
+  <div class="dlg card" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle">제출하기</h2>
+    <div id="dlgBody"></div>
+    <p id="dlgMsg" class="msg" role="alert"></p>
+    <div id="dlgBtns" class="dlgBtns"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/config.js?v=202612101242"></script>
+<script src="js/rules.js?v=202612101242"></script>
+<script src="js/parts.js?v=202612101242"></script>
+<script src="js/api.js?v=202612101242"></script>
+<script src="js/student.js?v=202612101242"></script>
+</body>
+</html>
