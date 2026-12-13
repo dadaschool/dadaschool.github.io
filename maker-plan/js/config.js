@@ -4,4 +4,4 @@
    🔴 이 줄을 바꾸면 index.html·teacher.html 의 config.js?v=… 번호도 바꿀 것(배포 도구가 새긴다).
    🔴 다른 주소(학생이 링크로 넘겨받은 주소 등)로 바꾸는 길을 화면에 만들지 말 것 —
       그 주소로 학번·이름·비밀번호가 새어 나간다. */
-window.MAKER_API = "https://script.google.com/macros/s/AKfycbyhq0rssMmGsiP_yFirJ5M2TA77Lr-hEKbeOvreaj_OKw0TjKcCTuyI9qYMlHocFNeR/exec";
+window.MAKER_API = "https://script.google.com/macros/s/AKfycby4kSMrawjZFLiM7c3mdIsUuKYi2QM3t4YODwHqNexVecev8v8iXyanGY4k0j7_ISDdLw/exec";
